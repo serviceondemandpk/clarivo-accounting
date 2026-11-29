@@ -1,4 +1,12 @@
-export const trustItems = ["Individuals", "Small businesses", "Independent professionals", "Growing teams"];
+export const businessTools = [
+  { name: "Square", mark: "S" },
+  { name: "PayPal", mark: "P" },
+  { name: "QuickBooks", mark: "qb" },
+  { name: "Xero", mark: "x" },
+  { name: "gusto", mark: "" },
+  { name: "Stripe", mark: "S" },
+  { name: "Shopify", mark: "S" },
+];
 
 export const heroSlides = [
   { image: "/images/clarivo-hero.jpg", alt: "A tax advisor meeting with a small business owner" },
@@ -111,3 +119,110 @@ export const guides = [
   { category: "Bookkeeping", title: "What organized monthly books can show you", detail: "Learn how consistent records can help you follow business income and costs through the year.", image: "/images/clarivo-tax-calculator.jpg", href: "/services/small-business-bookkeeping" },
   { category: "Payroll", title: "Questions to ask about payroll records", detail: "A starting point for understanding how payroll information connects with your books and tax filings.", image: "/images/clarivo-industry-startup.jpg", href: "/services/payroll-tax-compliance" },
 ];
+
+export const demoWorkspace = {
+  eyebrow: "A clearer view of your work",
+  title: "Tax documents, questions, and next steps—all in one place.",
+  brand: "Clarivo",
+  previewLabel: "Client workspace · Preview",
+  navItems: ["Overview", "Requests", "Documents", "Messages"],
+  greeting: "Good morning",
+  workspaceLabel: "Example workspace",
+  cards: [
+    { label: "Tax preparation", status: "In progress", footer: "Document checklist", progress: true },
+    { label: "Monthly books", status: "Ready to review", footer: "Latest period · Example" },
+  ],
+  requestsTitle: "DOCUMENT REQUESTS",
+  requests: [
+    { label: "Income records", status: "Received" },
+    { label: "Business expenses", status: "To review" },
+    { label: "Questions for your accountant", status: "Open" },
+  ],
+};
+
+// Changeable section copy is kept with the demo content so a CMS/API can replace it.
+export const homeCopy = {
+  hero: {
+    proof: ["Tax returns", "Books", "Payroll"],
+    title: ["Tax support for", "small businesses"],
+    description: "We handle your taxes, books and payroll for one fixed monthly fee.",
+    primaryAction: "Request a consultation",
+    secondaryAction: "Explore services",
+    footnote: "Tax and accounting support for individuals and U.S. small businesses.",
+  },
+  services: {
+    title: ["Pick what you need.", "Add the rest anytime."],
+    description: "One accounting team can help keep your tax work, bookkeeping, and payroll organized together.",
+    action: "Explore this service",
+  },
+  industries: { eyebrow: "Who we work with", title: ["Accountants who know", "your industry"] },
+  team: {
+    eyebrow: "Your business. One accounting team.",
+    title: ["Three people", "who know your business"],
+    description: "Get support across the parts of your business finances that work best together.",
+  },
+  annual: {
+    eyebrow: "Your year with Clarivo",
+    title: "Every deadline handled, all twelve months.",
+    description: "Tax and accounting support continues through the year, with a clear view of the work ahead.",
+  },
+  clientNotes: {
+    eyebrow: "The Clarivo difference",
+    title: "Clear answers for the work behind your business.",
+    description: "Thoughtful tax and accounting support starts with practical communication and a good understanding of your goals.",
+  },
+  plans: {
+    eyebrow: "Pricing",
+    title: "Simple service plans.",
+    description: "Choose what fits your business. We will confirm the service scope and fee with you before beginning.",
+    price: "Custom scope",
+    feeNote: "Fee discussed before work begins",
+    action: "Request a callback",
+    addOnsLabel: "MORE SUPPORT",
+    addOns: ["Quarterly tax estimates", "Catch-up bookkeeping", "Payroll tax filing support"],
+  },
+  faqs: {
+    eyebrow: "FAQ",
+    title: "Questions we hear every week.",
+    description: "Can't find your answer? Ask us directly and we will point you in the right direction.",
+    prompt: "A question about your tax or accounting needs?",
+    action: "Ask for a callback",
+  },
+  guides: {
+    eyebrow: "Guides for owners",
+    title: ["Plain-English guides", "for business owners"],
+    action: "All services",
+    cardAction: "Explore",
+  },
+  contact: {
+    eyebrow: "A clearer next step starts here",
+    title: ["Talk through your tax", "and accounting needs"],
+    description: "Tell us what you are looking for. Our team will call you back to discuss the next step.",
+  },
+  footer: {
+    description: "A thoughtful accounting team for small businesses. Tax preparation, books, and payroll support in one place.",
+    note: "Tax and accounting support for U.S. individuals and businesses.",
+  },
+  trustStrip: { label: "Popular tools for small businesses" },
+  contactActions: { explore: "Explore services", request: "Request a callback" },
+  serviceIndex: {
+    metaTitle: "Tax & Accounting Services for Individuals and Small Businesses",
+    metaDescription: "Explore Clarivo Accounting services, including tax preparation, bookkeeping, tax planning, and payroll tax compliance for U.S. individuals and businesses.",
+    eyebrow: "Clarivo services",
+    title: "Tax and accounting support, in one place.",
+    description: "Choose the service you need today. We will learn about your situation and help you plan a clear next step.",
+    cardLabel: "SERVICE",
+    action: "Learn more",
+  },
+  serviceDetail: {
+    eyebrow: "Clarivo accounting service",
+    requestAction: "Request a callback",
+    helpEyebrow: "How we can help",
+    helpTitle: "Clear information. A thoughtful next step.",
+    questionsEyebrow: "Questions about this service",
+    questionsTitle: "Frequently asked questions.",
+    questionsDescription: "Every business is different. Contact us to talk through your specific needs.",
+    closingEyebrow: "Talk with Clarivo",
+    closingTitle: "Let's make the next step clear.",
+  },
+};

@@ -1,5 +1,7 @@
-import "./globals.css";
+﻿import "./globals.css";
+import "lenis/dist/lenis.css";
 import { site } from "@/config/site";
+import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
 
 export const metadata = {
   metadataBase: new URL(site.domain),
@@ -41,5 +43,5 @@ export const metadata = {
 export const viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }) {
-  return <html lang="en"><head><link rel="preconnect" href="https://api.fontshare.com" /><link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" /></head><body>{children}</body></html>;
+  return <html lang="en"><head><link rel="preconnect" href="https://api.fontshare.com" /><link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" /></head><body><SmoothScrollProvider>{children}</SmoothScrollProvider></body></html>;
 }

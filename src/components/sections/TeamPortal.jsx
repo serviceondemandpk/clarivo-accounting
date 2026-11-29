@@ -1,6 +1,5 @@
 import SectionHeading from "@/components/ui/SectionHeading";
 import OptimizedImage from "@/components/ui/OptimizedImage";
-import { teamRoles } from "@/data/home";
 
 function TeamRoleCard({ role }) {
   return (
@@ -11,29 +10,30 @@ function TeamRoleCard({ role }) {
   );
 }
 
-function WorkspacePreview() {
+function WorkspacePreview({ demo }) {
   return (
     <section className="portal-section" id="portal">
-      <OptimizedImage alt="A calm, modern accounting office" className="portal-section__image" fill sizes="100vw" src="/images/clarivo-office-background.jpg" />
-      <div aria-hidden="true" className="portal-section__overlay" />
       <div className="container portal-section__content">
-        <SectionHeading eyebrow="A clearer view of your work" title="Tax documents, questions, and next steps—all in one place." dark />
-        <div className="portal-mockup">
-          <div className="portal-mockup__sidebar"><div className="portal-mockup__brand"><span>c.</span><div><strong>Clarivo</strong><small>Client workspace · Preview</small></div></div><span className="portal-mockup__nav-active">Overview</span><span>Requests</span><span>Documents</span><span>Messages</span></div>
-          <div className="portal-mockup__main"><div className="portal-mockup__top"><div><small>YOUR ACCOUNT</small><h3>Good morning</h3></div><span>Example workspace</span></div><div className="portal-mockup__tiles"><div className="portal-mockup__tile"><small>Tax preparation</small><strong>In progress</strong><span className="portal-mockup__progress"><i /></span><small>Document checklist</small></div><div className="portal-mockup__tile"><small>Monthly books</small><strong>Ready to review</strong><small>Latest period · Example</small></div><div className="portal-mockup__tile portal-mockup__tile--wide"><small>DOCUMENT REQUESTS</small><span>Income records <b>Received</b></span><span>Business expenses <b>To review</b></span><span>Questions for your accountant <b>Open</b></span></div></div></div>
+        <SectionHeading eyebrow={demo.eyebrow} title={demo.title} dark />
+        <div className="portal-preview-panel">
+          <OptimizedImage alt="A warm, modern accounting office" className="portal-section__image portal-preview-panel__background" fill sizes="(max-width: 768px) calc(100vw - 80px), 90vw" src="/images/clarivo-office-background.jpg" />
+          <div aria-hidden="true" className="portal-preview-panel__shade" />
+          <div className="portal-dashboard-surface">
+            <OptimizedImage alt="Clarivo Accounting client dashboard with tax returns, document requests, deadlines, and account tools" className="portal-dashboard-image" fill sizes="(max-width: 768px) 80vw, 75vw" src="/images/clarivo-dashboard-preview.png" />
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-export default function TeamPortal() {
+export default function TeamPortal({ copy, demo, teamRoles }) {
   return (
     <>
       <section className="team-section section-dark" id="about">
-        <div className="container"><SectionHeading eyebrow="Your business. One accounting team." title="Your tax work and books, connected." description="Get support across the parts of your business finances that work best together." dark /><div className="team-role-grid">{teamRoles.map((role) => <TeamRoleCard key={role.title} role={role} />)}</div></div>
+        <div className="container"><SectionHeading eyebrow={copy.eyebrow} title={copy.title} description={copy.description} dark /><div className="team-role-grid">{teamRoles.map((role) => <TeamRoleCard key={role.title} role={role} />)}</div></div>
       </section>
-      <WorkspacePreview />
+      <WorkspacePreview demo={demo} />
     </>
   );
 }

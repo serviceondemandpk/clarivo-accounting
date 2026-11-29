@@ -11,8 +11,11 @@ import Guides from "@/components/sections/Guides";
 import Contact from "@/components/sections/Contact";
 import SiteLayout from "@/components/layout/SiteLayout";
 import { site } from "@/config/site";
+import { getHomeContent, getServicePages } from "@/lib/api/content";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [content, servicePages] = await Promise.all([getHomeContent(), getServicePages()]);
+  const { homeCopy } = content;
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "AccountingService",
@@ -23,5 +26,5 @@ export default function HomePage() {
     serviceType: ["Tax preparation", "Bookkeeping", "Tax planning", "Payroll tax compliance"],
   };
 
-  return <SiteLayout><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><Hero /><TrustStrip /><Services /><Industries /><TeamPortal /><AnnualPlan /><ClientNotes /><Plans /><FAQs /><Guides /><Contact /></SiteLayout>;
+  return <SiteLayout footerCopy={homeCopy.footer} footerServices={servicePages.map(({ name, slug }) => ({ title: name, slug }))}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><Hero copy={homeCopy.hero} slides={content.heroSlides} /><TrustStrip copy={homeCopy.trustStrip} tools={content.businessTools} /><Services copy={homeCopy.services} services={content.services} /><Industries copy={homeCopy.industries} industries={content.industries} /><TeamPortal copy={homeCopy.team} demo={content.demoWorkspace} teamRoles={content.teamRoles} /><AnnualPlan copy={homeCopy.annual} milestones={content.milestones} /><ClientNotes copy={homeCopy.clientNotes} principles={content.accountingPrinciples} /><Plans copy={homeCopy.plans} plans={content.servicePlans} /><FAQs copy={homeCopy.faqs} faqs={content.faqs} /><Guides copy={homeCopy.guides} guides={content.guides} /><Contact actions={homeCopy.contactActions} copy={homeCopy.contact} services={content.services} /></SiteLayout>;
 }

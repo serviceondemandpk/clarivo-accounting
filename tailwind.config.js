@@ -3,7 +3,7 @@ module.exports = {
   content: ["./app/**/*.{js,ts,jsx,tsx,mdx}", "./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     screens: { sm: "540px", md: "810px", lg: "1200px", xl: "1440px" },
-    container: { center: true, padding: "clamp(1.25rem, 8vw, 7rem)", screens: { xl: "90rem" } },
+    container: { center: true, padding: "clamp(1.25rem, 4.2vw, 3rem)", screens: { lg: "76rem", xl: "76rem" } },
     extend: {
       colors: {
         canvas: "#EEEDE6",
@@ -13,6 +13,8 @@ module.exports = {
         mutedLight: "#A6ADA8",
         forest: "#14594F",
         forestDeep: "#0C1311",
+        navbarLight: "#908D86",
+        navbarDark: "#121612",
         surface: "#151D19",
         surfaceBorder: "#26312C",
         mint: "#8CCFBE",
@@ -30,6 +32,7 @@ module.exports = {
         heading: ["30px", { lineHeight: "1.05", letterSpacing: "-0.02em", fontWeight: "500" }],
         "heading-tablet": ["39px", { lineHeight: "1.05", letterSpacing: "-0.02em", fontWeight: "500" }],
         "heading-desktop": ["42px", { lineHeight: "1.05", letterSpacing: "-0.02em", fontWeight: "500" }],
+        "section-intro": ["clamp(2.25rem, 3.7vw, 2.625rem)", { lineHeight: "1.05", letterSpacing: "-0.03em", fontWeight: "500" }],
         subheading: ["clamp(1.25rem, 2vw, 1.375rem)", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "500" }],
         eyebrow: [".6875rem", { lineHeight: "1.4" }],
         micro: [".6875rem", { lineHeight: "1.4" }],
@@ -49,7 +52,7 @@ module.exports = {
         hero: "43rem",
         "portal-preview": "22rem",
         "year-item": "10rem",
-        "header-height": "4.5rem",
+        "header-height": "3.625rem",
         "image-panel": "25rem",
         "portal-sidebar": "10rem",
         "service-image": "33rem",
@@ -70,6 +73,7 @@ module.exports = {
         portal: "10rem minmax(0, 1fr)",
         questions: ".75fr 1.25fr",
         "service-detail": ".8fr 1.2fr",
+        "service-showcase": ".8fr 1fr",
         footer: "1.4fr 1fr 1fr 1fr",
         "service-row": "2rem minmax(0, 1fr) 2rem",
       },

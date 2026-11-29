@@ -1,12 +1,22 @@
-import { trustItems } from "@/data/home";
 
-export default function TrustStrip() {
+export default function TrustStrip({ copy, tools: businessTools }) {
   return (
-    <section aria-label="Who Clarivo supports" className="trust-strip">
+    <section aria-label={copy.label} className="trust-strip">
       <div className="container trust-strip__inner">
-        <p className="trust-strip__label">Accounting support<br />for your next step</p>
-        <div className="trust-strip__viewport">
-          <div className="trust-strip__items">{[0, 1].map((copy) => <div aria-hidden={copy === 1} className="trust-strip__group" key={copy}>{trustItems.map((item, index) => <span className={`trust-strip__item trust-strip__item-${index + 1}`} key={item}>{item}</span>)}</div>)}</div>
+        <p className="trust-strip__label">{copy.label}</p>
+        <div aria-label={copy.label} className="trust-strip__viewport" role="group">
+          <div className="trust-strip__marquee">
+            {[false, true].map((isDuplicate) => (
+              <ul aria-hidden={isDuplicate} className="trust-strip__group" key={String(isDuplicate)}>
+                {businessTools.map((tool) => (
+                  <li className="trust-strip__item" key={tool.name}>
+                    {tool.mark && <span aria-hidden="true" className={`trust-strip__mark trust-strip__mark--${tool.name.toLowerCase()}`}>{tool.mark}</span>}
+                    <span>{tool.name}</span>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </div>
       </div>
     </section>

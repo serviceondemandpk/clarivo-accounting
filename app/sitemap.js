@@ -1,7 +1,8 @@
 import { site } from "@/config/site";
-import { services } from "@/data/home";
+import { getServicePages } from "@/lib/api/content";
 
-export default function sitemap() {
+export default async function sitemap() {
+  const services = await getServicePages();
   const staticPages = ["/services", "/privacy-policy", "/terms-of-service"].map((path) => ({
     url: `${site.domain}${path}`,
     lastModified: new Date(),

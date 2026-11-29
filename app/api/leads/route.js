@@ -1,11 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
+import { getHomeContent } from "@/lib/api/content";
 
 export const runtime = "nodejs";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const allowedServices = new Set(["Tax preparation", "Bookkeeping", "Tax planning", "Payroll & compliance"]);
-
 export async function POST(request) {
   let lead;
   try {
@@ -20,6 +19,8 @@ export async function POST(request) {
   const phone = String(lead.phone || "").trim();
   const service = String(lead.service || "").trim();
   const message = String(lead.message || "").trim();
+  const { services } = await getHomeContent();
+  const allowedServices = new Set(services.map((service) => service.title));
 
   if (fullName.length < 2 || fullName.length > 120 || !emailPattern.test(email) || email.length > 254 || phone.length < 7 || phone.length > 25 || !allowedServices.has(service) || message.length > 2000) {
     return NextResponse.json({ message: "Please check your contact details and selected service." }, { status: 400 });

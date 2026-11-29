@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { services } from "@/data/home";
 
 const initialStatus = { type: "idle", message: "" };
 
-export default function CallbackForm() {
+export default function CallbackForm({ services }) {
   const [status, setStatus] = useState(initialStatus);
   const [isSubmitting, setIsSubmitting] = useState(false);
 

@@ -1,12 +1,11 @@
-import { industries } from "@/data/home";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 
-export default function Industries() {
+export default function Industries({ copy, industries }) {
   return (
     <section className="section-space section-paper industries-section" id="industries">
       <div className="container">
-        <p className="eyebrow">Who we work with</p>
-        <h2 className="mt-5 max-w-2xl font-display text-heading md:text-heading-tablet lg:text-heading-desktop text-ink">Accountants who know<br /><span>your industry</span></h2>
+        <p className="eyebrow">{copy.eyebrow}</p>
+        <h2 className="industries-section__heading mt-3 max-w-2xl font-display">{copy.title[0]}<br /><span>{copy.title[1]}</span></h2>
         <div className="industry-grid">
           {industries.map((industry) => (
             <article className="industry-card" key={industry.title}>
