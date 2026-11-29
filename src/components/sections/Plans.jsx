@@ -6,6 +6,7 @@ function PlanCard({ plan, index, copy }) {
   return (
     <article className={`plan-card ${index === 1 ? "plan-card-featured" : ""}`}>
       <span className="plan-card__eyebrow">{plan.name}</span>
+      {index === 1 && <span className="plan-card__badge">{copy.featuredLabel}</span>}
       <p className="plan-card__description">{plan.description}</p>
       <p className="plan-card__price">{copy.price}</p>
       <span className="plan-card__caption">{copy.feeNote}</span>
