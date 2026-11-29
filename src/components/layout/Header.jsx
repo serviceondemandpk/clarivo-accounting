@@ -1,35 +1,21 @@
-import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
-import { siteConfig, navLinks } from "../../config/siteConfig";
+import Link from "next/link";
+import { site } from "@/config/site";
+import Logo from "@/components/layout/Logo";
+import { ArrowIcon } from "@/components/ui/ArrowIcon";
 
 export default function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const closeMenu = () => setIsMenuOpen(false);
-
   return (
-    <>
-      <div className="topbar">
-        <div className="container">
-          <span>Serving clients across the {siteConfig.serviceArea}</span>
-          <a href={siteConfig.phoneHref}>Call now: {siteConfig.phone}</a>
+    <header className="site-header">
+      <div className="container">
+        <div className="site-header__bar">
+          <Logo light />
+          <nav aria-label="Main navigation" className="site-header__links">
+            {site.navigation.map((item) => <Link href={item.href} key={item.label}>{item.label}</Link>)}
+          </nav>
+          <div className="site-header__actions"><Link className="button button-portal" href="/#portal">Client portal</Link><Link className="button button-primary" href="/#contact">Book a call <ArrowIcon /></Link></div>
+          <details className="mobile-nav"><summary aria-label="Open navigation"><span /><span /></summary><nav aria-label="Mobile navigation">{site.navigation.map((item) => <Link href={item.href} key={item.label}>{item.label}</Link>)}<Link href="/#portal">Client portal</Link><Link className="button button-primary" href="/#contact">Book a call <ArrowIcon /></Link></nav></details>
         </div>
       </div>
-      <header className="header">
-        <div className="container">
-          <Link to="/" className="brand" onClick={closeMenu}>{siteConfig.name}</Link>
-          <button className="nav-toggle" aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen((v) => !v)}>
-            Menu
-          </button>
-          <nav className={`nav ${isMenuOpen ? "nav--open" : ""}`} aria-label="Main">
-            {navLinks.map((link) => (
-              <NavLink key={link.to} to={link.to} onClick={closeMenu} className={({ isActive }) => (isActive ? "active" : "")}>
-                {link.label}
-              </NavLink>
-            ))}
-            <Link to="/contact" className="btn btn--primary" onClick={closeMenu}>Request a consultation</Link>
-          </nav>
-        </div>
-      </header>
-    </>
+    </header>
   );
 }
