@@ -51,7 +51,7 @@ html.scroll-motion-ready [data-scroll-reveal="hidden"] {
 
 html.scroll-motion-ready [data-scroll-reveal="hidden"],
 html.scroll-motion-ready [data-scroll-reveal="visible"] {
-  transition: opacity 2s cubic-bezier(.22, 1, .36, 1), filter 2s cubic-bezier(.22, 1, .36, 1), transform 2s cubic-bezier(.22, 1, .36, 1);
+  transition: opacity 1.45s cubic-bezier(.22, 1, .36, 1), filter 1.45s cubic-bezier(.22, 1, .36, 1), transform 1.45s cubic-bezier(.22, 1, .36, 1);
   will-change: opacity, filter, transform;
 }
 
@@ -824,7 +824,7 @@ html.scroll-motion-ready [data-scroll-reveal="visible"] {
   }
 
   .annual-section--entered .year-item {
-    animation: year-card-appear 2s cubic-bezier(.22, 1, .36, 1) both;
+    animation: year-card-appear 1.45s cubic-bezier(.22, 1, .36, 1) both;
   }
 
   .year-item>span {
@@ -893,6 +893,10 @@ html.scroll-motion-ready [data-scroll-reveal="visible"] {
 
   .client-notes {
     @apply py-section-sm;
+  }
+
+  .client-notes .eyebrow {
+    @apply text-mint;
   }
 
   .client-notes__intro {

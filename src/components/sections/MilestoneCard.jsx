@@ -13,7 +13,7 @@ export default function MilestoneCard({ item, index }) {
   }, [item.month]);
 
   return (
-    <li className={`year-item${isCurrentMonth ? " year-item--current" : ""}`} style={{ animationDelay: `${index * 450}ms` }}>
+    <li className={`year-item${isCurrentMonth ? " year-item--current" : ""}`} style={{ animationDelay: `${index * 320}ms` }}>
       <span>{isCurrentMonth ? `${item.month}, THIS MONTH` : item.month}</span>
       <strong>{String(index + 1).padStart(2, "0")}</strong>
       <h3>{item.title}</h3>
