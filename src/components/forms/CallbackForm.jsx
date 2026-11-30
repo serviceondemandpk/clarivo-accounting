@@ -41,7 +41,7 @@ export default function CallbackForm({ services }) {
       <label className="form-field mt-5"><span>Anything else we should know? <small>(optional)</small></span><textarea maxLength={2000} name="message" placeholder="Tell us a little about what you are looking for." rows={4} /></label>
       <label aria-hidden="true" className="hidden" tabIndex={-1}>Leave this field empty<input autoComplete="off" name="website" tabIndex={-1} /></label>
       <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between"><button className="button button-dark" disabled={isSubmitting} type="submit">{isSubmitting ? "Sending request…" : "Request a callback"}<span aria-hidden="true">↗</span></button><p className="max-w-xs text-xs leading-relaxed text-muted">Your information is only used to respond to your request.</p></div>
-      <p className="mt-4 text-xs text-muted">Submitting this form means we can use your details to respond. Read our <Link className="underline underline-offset-2" href="/privacy-policy">Privacy Policy</Link>.</p>
+      <p className="mt-4 text-xs text-muted">Submitting this form means we can use your details to respond. Read our <Link className="underline underline-offset-2" href="/privacy-policy">privacy and data use policy</Link>.</p>
       <p aria-live="polite" className={`mt-4 text-sm ${status.type === "error" ? "text-red-700" : status.type === "success" ? "text-forest" : ""}`}>{status.message}</p>
       <input aria-hidden="true" name="source" type="hidden" value="website-contact" readOnly />
     </form>

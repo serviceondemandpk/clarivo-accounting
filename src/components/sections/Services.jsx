@@ -34,14 +34,14 @@ export default function Services({ copy, services }) {
                     <span className="service-row__number">{service.number}</span><span className="service-row__title">{service.title}</span>
                   </button>
                   <div aria-hidden={!isActive} className={`service-row__detail-clip ${isActive ? "service-row__detail-clip--active" : ""}`} id={`service-panel-${service.slug}`} inert={!isActive} role="tabpanel">
-                    <div className="service-row__detail"><p>{service.description}</p><div className="service-tags">{service.details.map((detail) => <span key={detail}>{detail}</span>)}</div><Link className="service-row__link" href={`/services/${service.slug}`}>{copy.action} <ArrowIcon /></Link></div>
+                    <div className="service-row__detail"><p>{service.description}</p><div className="service-tags">{service.details.map((detail) => <span key={detail}>{detail}</span>)}</div><Link className="service-row__link" href={`/services/${service.slug}`}>Learn about {service.title} <ArrowIcon /></Link></div>
                   </div>
                 </div>
               );
             })}
           </div>
           <div className="services-showcase__image">
-            {previousService && previousIndex !== activeIndex && <div aria-hidden="true" className="services-showcase__image-layer services-showcase__image-layer--previous" key={previousService.slug}><OptimizedImage alt="" className="object-cover" fill sizes="(max-width: 1024px) 90vw, 44vw" src={previousService.image} /></div>}
+            {previousService && previousIndex !== activeIndex && <div aria-hidden="true" className="services-showcase__image-layer services-showcase__image-layer--previous" key={previousService.slug}><OptimizedImage alt={`${previousService.title} support at Clarivo Accounting`} className="object-cover" fill sizes="(max-width: 1024px) 90vw, 44vw" src={previousService.image} /></div>}
             <div className="services-showcase__image-layer services-showcase__image-layer--current" key={activeService.slug}><OptimizedImage alt={`${activeService.title} support at Clarivo Accounting`} className="object-cover" fill sizes="(max-width: 1024px) 90vw, 44vw" src={activeService.image} /></div>
           </div>
         </div>

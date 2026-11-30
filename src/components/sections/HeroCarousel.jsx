@@ -69,7 +69,7 @@ export default function HeroCarousel({ slides: heroSlides }) {
           {renderedSlides.map((slide, index) => (
             <div className="hero-carousel__slide" key={`${slide.image}-${index}`} style={{ width: `${100 / renderedSlides.length}%` }}>
               <OptimizedImage
-                alt={index === activeIndex && !slide.isLoopClone ? slide.alt : ""}
+                alt={slide.alt}
                 aria-hidden={index !== activeIndex || slide.isLoopClone}
                 className={`hero-carousel__image${index === activeIndex ? " hero-carousel__image--appearing" : ""}`}
                 fill

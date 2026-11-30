@@ -144,7 +144,7 @@ export const demoWorkspace = {
 export const homeCopy = {
   hero: {
     proof: ["Tax returns", "Books", "Payroll"],
-    title: ["Tax preparation &", "bookkeeping for small businesses"],
+    title: ["Clarivo Accounting:", "tax preparation & bookkeeping"],
     description: "We handle your taxes, books and payroll for one fixed monthly fee.",
     primaryAction: "Request a consultation",
     secondaryAction: "Explore services",

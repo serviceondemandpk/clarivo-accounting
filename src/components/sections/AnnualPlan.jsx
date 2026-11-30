@@ -33,7 +33,7 @@ export default function AnnualPlan({ copy, milestones }) {
       <div className="container annual-section__content">
         <SectionHeading eyebrow={copy.eyebrow} title={copy.title} description={copy.description} dark />
         <div className="annual-panel" ref={sectionRef}>
-          <OptimizedImage alt="" aria-hidden="true" className="annual-section__image" fill sizes="(max-width: 768px) calc(100vw - 2.5rem), 90vw" src="/images/clarivo-office-background.jpg" />
+          <OptimizedImage alt="Accounting office background" aria-hidden="true" className="annual-section__image" fill sizes="(max-width: 768px) calc(100vw - 2.5rem), 90vw" src="/images/clarivo-office-background.jpg" />
           <div aria-hidden="true" className="annual-section__overlay" />
           <ol className="year-grid">{milestones.map((item, index) => <MilestoneCard index={index} item={item} key={item.month} />)}</ol>
         </div>
