@@ -835,11 +835,11 @@ html.scroll-motion-ready [data-scroll-reveal="visible"] {
     @apply mt-2 block font-display text-[2.5rem] font-light leading-none tracking-tight text-white/85;
   }
 
-  .year-item h3 {
+  .year-item__title {
     @apply mt-3 font-display text-base font-medium leading-snug text-paper;
   }
 
-  .year-item p {
+  .year-item>p:not(.year-item__title) {
     @apply mt-1.5 text-[.8125rem] leading-relaxed text-white/60;
   }
 
@@ -852,11 +852,11 @@ html.scroll-motion-ready [data-scroll-reveal="visible"] {
   }
 
   .year-item--current>strong,
-  .year-item--current h3 {
+  .year-item--current .year-item__title {
     @apply text-ink;
   }
 
-  .year-item--current p {
+  .year-item--current>p:not(.year-item__title) {
     @apply text-muted;
   }
 

@@ -144,7 +144,7 @@ export const demoWorkspace = {
 export const homeCopy = {
   hero: {
     proof: ["Tax returns", "Books", "Payroll"],
-    title: ["Clarivo Accounting:", "tax preparation & bookkeeping"],
+    title: ["Clarivo Accounting:", "Tax Preparation & Bookkeeping"],
     description: "We handle your taxes, books and payroll for one fixed monthly fee.",
     primaryAction: "Request a consultation",
     secondaryAction: "Explore services",
@@ -205,7 +205,7 @@ export const homeCopy = {
     note: "Tax and accounting support for U.S. individuals and businesses.",
   },
   trustStrip: { label: "Popular tools for small businesses" },
-  contactActions: { explore: "Explore services", request: "Request a callback" },
+  contactActions: { explore: "Browse accounting services", request: "Request a callback" },
   serviceIndex: {
     metaTitle: "Tax & Accounting Services for Individuals and Small Businesses",
     metaDescription: "Explore Clarivo Accounting services, including tax preparation, bookkeeping, tax planning, and payroll tax compliance for U.S. individuals and businesses.",
