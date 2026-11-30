@@ -5,8 +5,8 @@ Next.js App Router website with Tailwind CSS. The homepage follows the supplied 
 ## Local setup
 
 1. Install dependencies with `npm install`.
-2. Copy `.env.example` to `.env.local` and add the Supabase URL and anon key.
-3. Run the SQL in `supabase/schema.sql` in the Supabase SQL editor.
+2. Copy `.env.example` to `.env.local` and add the EmailJS service ID, template ID, and public key. Add the Supabase URL and anon key as well if you want callback requests saved in the `leads` table.
+3. If using Supabase lead storage, run `supabase/schema.sql` in the Supabase SQL editor.
 4. Start the site with `npm run dev`.
 
 ## Central settings
@@ -17,7 +17,7 @@ Next.js App Router website with Tailwind CSS. The homepage follows the supplied 
 - Colors, fonts, layout width, spacing, and radius tokens: `tailwind.config.js`
 - Global styles and responsive UI primitives: `app/globals.css`
 
-The callback form stores requests in the Supabase `leads` table. Configure the environment variables and table policy before accepting production requests.
+The callback form emails requests through EmailJS. Configure the EmailJS environment variables before accepting production requests. If Supabase is configured too, requests are also saved in the `leads` table; configure its table policy as described in `supabase/schema.sql`.
 
 ## Replacing mock content with an API
 
