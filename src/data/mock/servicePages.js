@@ -6,6 +6,10 @@ export const servicePages = [
     description: "Get organized tax return preparation for individuals and small businesses, with clear communication and year-round support from Clarivo Accounting.",
     keyword: "tax preparation services",
     keywords: ["tax preparation services", "individual tax return preparation", "small business tax preparation", "business tax return preparation"],
+    resources: [
+      { title: "IRS tax filing information", url: "https://www.irs.gov/filing" },
+      { title: "IRS filing dates and deadlines", url: "https://www.irs.gov/filing/individuals/when-to-file" },
+    ],
     intro: "Clear, careful tax filing starts with organized records and a team that takes time to understand your situation.",
     sections: [
       { title: "Tax returns prepared around your needs", text: "Whether you are filing an individual return or managing a small business, we help gather the details, review the information, and prepare a return that reflects your records and filing requirements." },
@@ -25,6 +29,9 @@ export const servicePages = [
     description: "Keep your small business books organized with monthly bookkeeping, account reconciliations, and clear financial reports from Clarivo Accounting.",
     keyword: "small business bookkeeping services",
     keywords: ["small business bookkeeping services", "monthly bookkeeping for small business", "business account reconciliation", "small business financial reporting"],
+    resources: [
+      { title: "IRS guidance on business recordkeeping", url: "https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping" },
+    ],
     intro: "Reliable books give you a clearer picture of how your business is doing—and make tax preparation easier.",
     sections: [
       { title: "Monthly books you can understand", text: "Clarivo helps organize business transactions, reconcile accounts, and prepare useful financial statements. You can spend less time chasing records and more time using them to make decisions." },
@@ -44,6 +51,9 @@ export const servicePages = [
     description: "Plan ahead for tax obligations with practical small business tax planning, estimated payment reviews, and year-round guidance from Clarivo Accounting.",
     keyword: "small business tax planning",
     keywords: ["small business tax planning", "business estimated tax planning", "year round tax planning", "tax planning for self employed"],
+    resources: [
+      { title: "IRS estimated tax information", url: "https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes" },
+    ],
     intro: "Thoughtful tax planning helps you understand upcoming obligations while there is still time to make informed decisions.",
     sections: [
       { title: "Plan with current business information", text: "A useful tax plan starts with your current income, expenses, and business plans. We review the information available and help identify questions to address before the year closes." },
@@ -63,6 +73,9 @@ export const servicePages = [
     description: "Get help organizing payroll tax filings, W-2 and 1099 reporting, and recurring compliance tasks for your small business with Clarivo Accounting.",
     keyword: "small business payroll tax compliance",
     keywords: ["small business payroll tax compliance", "payroll tax filing support", "W-2 and 1099 reporting support", "small business payroll filings"],
+    resources: [
+      { title: "IRS employment tax guidance", url: "https://www.irs.gov/businesses/small-businesses-self-employed/understanding-employment-taxes" },
+    ],
     intro: "Payroll brings recurring deadlines and reporting responsibilities. A clear process can help you keep records and filings on track.",
     sections: [
       { title: "Keep payroll records in order", text: "Consistent payroll records help you track wages, withholdings, and year-end reporting. Clarivo can help organize the accounting work around your payroll process." },

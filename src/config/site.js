@@ -1,8 +1,8 @@
 export const site = {
   name: "Clarivo Accounting",
   shortName: "Clarivo",
-  domain: "https://clarivoaccounting.com",
-  description: "Tax preparation, bookkeeping, payroll, and practical accounting for U.S. individuals and small businesses.",
+  domain: "https://www.clarivoaccounting.com",
+  description: "Clarivo Accounting provides tax preparation, small business bookkeeping, tax planning, and payroll tax support in Sheridan, Wyoming and across the U.S.",
   contact: {
     address: "30 N Gould St Ste R, Sheridan, WY 82801",
     phone: "+1 (307) 394-3674",

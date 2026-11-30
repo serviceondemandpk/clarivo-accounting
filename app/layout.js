@@ -6,7 +6,7 @@ import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
 export const metadata = {
   metadataBase: new URL(site.domain),
   title: {
-    default: "Clarivo Accounting | Tax Preparation & Small Business Accounting",
+    default: "Clarivo Accounting | Tax Preparation & Bookkeeping",
     template: "%s | Clarivo Accounting",
   },
   description: site.description,
@@ -18,10 +18,14 @@ export const metadata = {
   referrer: "strict-origin-when-cross-origin",
   formatDetection: { email: false, address: false, telephone: false },
   keywords: [
+    "Clarivo Accounting",
     "tax preparation services",
+    "tax preparation Sheridan Wyoming",
+    "small business accounting services",
     "small business accounting",
     "small business tax preparation",
     "bookkeeping services",
+    "small business bookkeeping",
     "tax planning for small businesses",
     "payroll tax compliance",
     "individual tax return preparation",
@@ -32,7 +36,7 @@ export const metadata = {
     locale: "en_US",
     url: site.domain,
     siteName: site.name,
-    title: "Clarivo Accounting | Tax Preparation & Small Business Accounting",
+    title: "Clarivo Accounting | Tax Preparation & Bookkeeping",
     description: site.description,
     images: [{ url: "/images/clarivo-hero.jpg", width: 1536, height: 1024, alt: "A tax advisor talking with a small business owner" }],
   },

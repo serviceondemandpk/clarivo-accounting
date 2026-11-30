@@ -19,9 +19,22 @@ export default async function HomePage() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "AccountingService",
+    "@id": `${site.domain}/#accountingservice`,
     name: site.name,
     url: site.domain,
     description: site.description,
+    telephone: site.contact.phone,
+    email: site.contact.email,
+    logo: `${site.domain}/images/logo.png`,
+    image: `${site.domain}/images/clarivo-hero.jpg`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "30 N Gould St Ste R",
+      addressLocality: "Sheridan",
+      addressRegion: "WY",
+      postalCode: "82801",
+      addressCountry: "US",
+    },
     areaServed: { "@type": "Country", name: "United States" },
     serviceType: ["Tax preparation", "Bookkeeping", "Tax planning", "Payroll tax compliance"],
   };
