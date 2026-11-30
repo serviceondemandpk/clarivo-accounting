@@ -9,7 +9,7 @@ export default function Industries({ copy, industries }) {
         <div className="industry-grid">
           {industries.map((industry) => (
             <article className="industry-card" key={industry.title}>
-              <OptimizedImage alt="" className="industry-card__image" fill sizes="(max-width: 768px) 90vw, 30vw" src={industry.image} />
+              <OptimizedImage alt={industry.alt} className="industry-card__image" fill sizes="(max-width: 768px) 90vw, 30vw" src={industry.image} />
               <div aria-hidden="true" className="industry-card__overlay" />
               <div className="industry-card__copy"><h3>{industry.title}</h3><p>{industry.detail}</p></div>
             </article>

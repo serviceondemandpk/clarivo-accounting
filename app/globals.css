@@ -51,7 +51,7 @@ html.scroll-motion-ready [data-scroll-reveal="hidden"] {
 
 html.scroll-motion-ready [data-scroll-reveal="hidden"],
 html.scroll-motion-ready [data-scroll-reveal="visible"] {
-  transition: opacity 1.45s cubic-bezier(.22, 1, .36, 1), filter 1.45s cubic-bezier(.22, 1, .36, 1), transform 1.45s cubic-bezier(.22, 1, .36, 1);
+  transition: opacity 1.15s cubic-bezier(.22, 1, .36, 1), filter 1.15s cubic-bezier(.22, 1, .36, 1), transform 1.15s cubic-bezier(.22, 1, .36, 1);
   will-change: opacity, filter, transform;
 }
 

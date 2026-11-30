@@ -51,12 +51,12 @@ export const services = [
 ];
 
 export const industries = [
-  { title: "Creative studios & agencies", detail: "Project costs, contractor records, and owner pay.", image: "/images/clarivo-industry-creative.jpg" },
-  { title: "Restaurants & hospitality", detail: "Sales, payroll, and useful month-to-month numbers.", image: "/images/clarivo-industry-restaurant.jpg" },
-  { title: "Healthcare practices", detail: "Practice books, payroll, and tax planning support.", image: "/images/clarivo-industry-healthcare.jpg" },
-  { title: "Construction & trades", detail: "Project costs, equipment, and job records.", image: "/images/clarivo-industry-construction.jpg" },
-  { title: "E-commerce brands", detail: "Inventory, marketplace income, and sales records.", image: "/images/clarivo-industry-ecommerce.jpg" },
-  { title: "Growing startups", detail: "Clear books and reporting as your team grows.", image: "/images/clarivo-industry-startup.jpg" },
+  { title: "Creative studios & agencies", detail: "Project costs, contractor records, and owner pay.", image: "/images/clarivo-industry-creative.jpg", alt: "Creative studio owner working at a computer in a design workspace." },
+  { title: "Restaurants & hospitality", detail: "Sales, payroll, and useful month-to-month numbers.", image: "/images/clarivo-industry-restaurant.jpg", alt: "Chef preparing a plated meal in a restaurant kitchen." },
+  { title: "Healthcare practices", detail: "Practice books, payroll, and tax planning support.", image: "/images/clarivo-industry-healthcare.jpg", alt: "Healthcare provider discussing paperwork with a patient." },
+  { title: "Construction & trades", detail: "Project costs, equipment, and job records.", image: "/images/clarivo-industry-construction.jpg", alt: "Construction contractor reviewing plans at a building site." },
+  { title: "E-commerce brands", detail: "Inventory, marketplace income, and sales records.", image: "/images/clarivo-industry-ecommerce.jpg", alt: "E-commerce shop owner packing an online order." },
+  { title: "Growing startups", detail: "Clear books and reporting as your team grows.", image: "/images/clarivo-industry-startup.jpg", alt: "Startup colleagues collaborating around a laptop." },
 ];
 
 export const milestones = [
@@ -115,9 +115,9 @@ export const teamRoles = [
 ];
 
 export const guides = [
-  { category: "Tax preparation", title: "Getting ready for your tax return conversation", detail: "A simple overview of the information that can help make a tax preparation conversation more useful.", image: "/images/clarivo-industry-creative.jpg", href: "/services/tax-preparation" },
-  { category: "Bookkeeping", title: "What organized monthly books can show you", detail: "Learn how consistent records can help you follow business income and costs through the year.", image: "/images/clarivo-tax-calculator.jpg", href: "/services/small-business-bookkeeping" },
-  { category: "Payroll", title: "Questions to ask about payroll records", detail: "A starting point for understanding how payroll information connects with your books and tax filings.", image: "/images/clarivo-industry-startup.jpg", href: "/services/payroll-tax-compliance" },
+  { category: "Tax preparation", title: "Getting ready for your tax return conversation", detail: "A simple overview of the information that can help make a tax preparation conversation more useful.", image: "/images/clarivo-industry-creative.jpg", alt: "Small business owner working at a computer in a creative studio.", href: "/services/tax-preparation" },
+  { category: "Bookkeeping", title: "What organized monthly books can show you", detail: "Learn how consistent records can help you follow business income and costs through the year.", image: "/images/clarivo-tax-calculator.jpg", alt: "Calculator and tax paperwork laid out on a desk.", href: "/services/small-business-bookkeeping" },
+  { category: "Payroll", title: "Questions to ask about payroll records", detail: "A starting point for understanding how payroll information connects with your books and tax filings.", image: "/images/clarivo-industry-startup.jpg", alt: "Startup team reviewing information together on a laptop.", href: "/services/payroll-tax-compliance" },
 ];
 
 export const demoWorkspace = {
@@ -144,7 +144,7 @@ export const demoWorkspace = {
 export const homeCopy = {
   hero: {
     proof: ["Tax returns", "Books", "Payroll"],
-    title: ["Tax support for", "small businesses"],
+    title: ["Tax preparation &", "bookkeeping for small businesses"],
     description: "We handle your taxes, books and payroll for one fixed monthly fee.",
     primaryAction: "Request a consultation",
     secondaryAction: "Explore services",

@@ -9,12 +9,22 @@ import Plans from "@/components/sections/Plans";
 import FAQs from "@/components/sections/FAQs";
 import Guides from "@/components/sections/Guides";
 import Contact from "@/components/sections/Contact";
-import SiteLayout from "@/components/layout/SiteLayout";
+import { StaticSiteLayout } from "@/components/layout/SiteLayout";
 import { site } from "@/config/site";
 import { getHomeContent, getServicePages } from "@/lib/api/content";
+import { mockHomeContent, servicePages as mockServicePages } from "@/data/mock";
 
-export default async function HomePage() {
+export default function HomePage() {
+  if (process.env.CONTENT_API_URL) return <CmsHomePage />;
+  return <HomeContent content={mockHomeContent} servicePages={mockServicePages} />;
+}
+
+async function CmsHomePage() {
   const [content, servicePages] = await Promise.all([getHomeContent(), getServicePages()]);
+  return <HomeContent content={content} servicePages={servicePages} />;
+}
+
+function HomeContent({ content, servicePages }) {
   const { homeCopy } = content;
   const structuredData = {
     "@context": "https://schema.org",
@@ -39,5 +49,5 @@ export default async function HomePage() {
     serviceType: ["Tax preparation", "Bookkeeping", "Tax planning", "Payroll tax compliance"],
   };
 
-  return <SiteLayout footerCopy={homeCopy.footer} footerServices={servicePages.map(({ name, slug }) => ({ title: name, slug }))}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><Hero copy={homeCopy.hero} slides={content.heroSlides} /><TrustStrip copy={homeCopy.trustStrip} tools={content.businessTools} /><Services copy={homeCopy.services} services={content.services} /><Industries copy={homeCopy.industries} industries={content.industries} /><TeamPortal copy={homeCopy.team} demo={content.demoWorkspace} teamRoles={content.teamRoles} /><AnnualPlan copy={homeCopy.annual} milestones={content.milestones} /><ClientNotes copy={homeCopy.clientNotes} principles={content.accountingPrinciples} /><Plans copy={homeCopy.plans} plans={content.servicePlans} /><FAQs copy={homeCopy.faqs} faqs={content.faqs} /><Guides copy={homeCopy.guides} guides={content.guides} /><Contact actions={homeCopy.contactActions} copy={homeCopy.contact} services={content.services} /></SiteLayout>;
+  return <StaticSiteLayout footerCopy={homeCopy.footer} footerServices={servicePages.map(({ name, slug }) => ({ title: name, slug }))}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><Hero copy={homeCopy.hero} slides={content.heroSlides} /><TrustStrip copy={homeCopy.trustStrip} tools={content.businessTools} /><Services copy={homeCopy.services} services={content.services} /><Industries copy={homeCopy.industries} industries={content.industries} /><TeamPortal copy={homeCopy.team} demo={content.demoWorkspace} teamRoles={content.teamRoles} /><AnnualPlan copy={homeCopy.annual} milestones={content.milestones} /><ClientNotes copy={homeCopy.clientNotes} principles={content.accountingPrinciples} /><Plans copy={homeCopy.plans} plans={content.servicePlans} /><FAQs copy={homeCopy.faqs} faqs={content.faqs} /><Guides copy={homeCopy.guides} guides={content.guides} /><Contact actions={homeCopy.contactActions} copy={homeCopy.contact} services={content.services} /></StaticSiteLayout>;
 }
