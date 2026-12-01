@@ -25,7 +25,7 @@ export default function CallbackForm({ services }) {
       setStatus({ type: "success", message: "Thanks — your inquiry has been received. We will be in touch." });
     } catch (error) {
       setStatus({ type: "error", message: error.message || "Something went wrong. Please try again." });
-    } finally {
+    } finally { 
       setIsSubmitting(false);
     }
   }
