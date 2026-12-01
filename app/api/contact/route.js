@@ -1,7 +1,5 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(request) {
   try {
     const body = await request.json();
@@ -44,6 +42,25 @@ export async function POST(request) {
       );
     }
 
+    const apiKey = process.env.RESEND_API_KEY;
+    const contactEmail = process.env.CONTACT_EMAIL;
+
+    if (!apiKey || !contactEmail) {
+      console.error("Contact API configuration error: RESEND_API_KEY and CONTACT_EMAIL are required.");
+
+      return Response.json(
+        {
+          success: false,
+          message: "The contact form is temporarily unavailable.",
+        },
+        {
+          status: 500,
+        }
+      );
+    }
+
+    const resend = new Resend(apiKey);
+
     // -----------------------------
     // Send Email
     // -----------------------------
@@ -61,7 +78,7 @@ export async function POST(request) {
        */
       from: "Website Contact <onboarding@resend.dev>",
 
-      to: [process.env.CONTACT_EMAIL],
+      to: [contactEmail],
 
       // When you click Reply in your email client,
       // it will reply directly to the person who
