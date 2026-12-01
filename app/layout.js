@@ -6,7 +6,7 @@ import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
 export const metadata = {
   metadataBase: new URL(site.domain),
   title: {
-    default: "Clarivo Accounting | Tax Preparation & Bookkeeping",
+    default: "Tax Preparation & Bookkeeping Services | Clarivo Accounting",
     template: "%s | Clarivo Accounting",
   },
   description: site.description,
@@ -20,27 +20,30 @@ export const metadata = {
   keywords: [
     "Clarivo Accounting",
     "tax preparation services",
-    "tax preparation Sheridan Wyoming",
-    "small business accounting services",
-    "small business accounting",
-    "small business tax preparation",
+    "tax e-filing services",
     "bookkeeping services",
-    "small business bookkeeping",
-    "tax planning for small businesses",
-    "payroll tax compliance",
+    "bookkeeping services for small businesses",
+    "small business accounting support",
+    "small business tax preparation",
+    "payroll bookkeeping support",
     "individual tax return preparation",
+    "freelancer tax preparation",
   ],
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: site.domain,
     siteName: site.name,
-    title: "Clarivo Accounting | Tax Preparation & Bookkeeping",
+    title: "Tax Preparation & Bookkeeping Services | Clarivo Accounting",
     description: site.description,
     images: [{ url: "/images/clarivo-hero.jpg", width: 1536, height: 1024, alt: "A tax advisor talking with a small business owner" }],
   },
-  twitter: { card: "summary_large_image", title: site.name, description: site.description, images: ["/images/clarivo-hero.jpg"] },
+  twitter: { card: "summary_large_image", title: "Tax Preparation & Bookkeeping Services | Clarivo Accounting", description: site.description, images: ["/images/clarivo-hero.jpg"] },
   robots: { index: true, follow: true },
 };
 

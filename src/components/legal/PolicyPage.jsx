@@ -22,7 +22,7 @@ export default function PolicyPage({ eyebrow, title, intro, sections, updated = 
               </section>
             ))}
           </div>
-          <Link className="button button-dark mt-12" href="/#contact">Contact Clarivo Accounting</Link>
+          <Link className="button button-dark mt-12" href="/contact">Contact Clarivo Accounting</Link>
         </div>
       </article>
     </SiteLayout>

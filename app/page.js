@@ -2,7 +2,6 @@ import Hero from "@/components/sections/Hero";
 import TrustStrip from "@/components/sections/TrustStrip";
 import Services from "@/components/sections/Services";
 import Industries from "@/components/sections/Industries";
-import TeamPortal from "@/components/sections/TeamPortal";
 import AnnualPlan from "@/components/sections/AnnualPlan";
 import ClientNotes from "@/components/sections/ClientNotes";
 import Plans from "@/components/sections/Plans";
@@ -46,8 +45,8 @@ function HomeContent({ content, servicePages }) {
       addressCountry: "US",
     },
     areaServed: { "@type": "Country", name: "United States" },
-    serviceType: ["Tax preparation", "Bookkeeping", "Tax planning", "Payroll tax compliance"],
+    serviceType: ["Tax preparation", "Electronic tax filing", "Bookkeeping", "Business accounting support", "Payroll bookkeeping support"],
   };
 
-  return <StaticSiteLayout footerCopy={homeCopy.footer} footerServices={servicePages.map(({ name, slug }) => ({ title: name, slug }))}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><Hero copy={homeCopy.hero} slides={content.heroSlides} /><TrustStrip copy={homeCopy.trustStrip} tools={content.businessTools} /><Services copy={homeCopy.services} services={content.services} /><Industries copy={homeCopy.industries} industries={content.industries} /><TeamPortal copy={homeCopy.team} demo={content.demoWorkspace} teamRoles={content.teamRoles} /><AnnualPlan copy={homeCopy.annual} milestones={content.milestones} /><ClientNotes copy={homeCopy.clientNotes} principles={content.accountingPrinciples} /><Plans copy={homeCopy.plans} plans={content.servicePlans} /><FAQs copy={homeCopy.faqs} faqs={content.faqs} /><Guides copy={homeCopy.guides} guides={content.guides} /><Contact actions={homeCopy.contactActions} copy={homeCopy.contact} services={content.services} /></StaticSiteLayout>;
+  return <StaticSiteLayout footerCopy={homeCopy.footer} footerServices={servicePages.map(({ name, slug }) => ({ title: name, slug }))}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><Hero copy={homeCopy.hero} slides={content.heroSlides} /><TrustStrip copy={homeCopy.trustStrip} tools={content.businessTools} /><Services copy={homeCopy.services} services={content.services} /><Industries copy={homeCopy.industries} industries={content.industries} /><AnnualPlan copy={homeCopy.annual} milestones={content.milestones} /><ClientNotes copy={homeCopy.clientNotes} principles={content.accountingPrinciples} /><Plans copy={homeCopy.plans} plans={content.servicePlans} /><FAQs copy={homeCopy.faqs} faqs={content.faqs} /><Guides copy={homeCopy.guides} guides={content.guides} /><Contact actions={homeCopy.contactActions} copy={homeCopy.contact} services={content.services} /></StaticSiteLayout>;
 }

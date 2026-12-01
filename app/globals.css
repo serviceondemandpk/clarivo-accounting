@@ -862,7 +862,7 @@ html.scroll-motion-ready [data-scroll-reveal="visible"] {
 
   @media (min-width: 1100px) {
     .year-grid {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
       gap: .625rem;
     }
 

@@ -3,10 +3,10 @@ import { getServicePages } from "@/lib/api/content";
 
 export default async function sitemap() {
   const services = await getServicePages();
-  const staticPages = ["/services", "/privacy-policy", "/terms-of-service"].map((path) => ({
+  const staticPages = ["/services", "/about", "/pricing", "/contact", "/privacy-policy", "/terms-of-service"].map((path) => ({
     url: `${site.domain}${path}`,
     changeFrequency: "yearly",
-    priority: path === "/services" ? 0.9 : 0.4,
+    priority: ["/services", "/about", "/pricing", "/contact"].includes(path) ? 0.8 : 0.4,
   }));
   const servicePages = services.map((service) => ({
     url: `${site.domain}/services/${service.slug}`,
