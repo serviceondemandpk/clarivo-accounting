@@ -6,7 +6,7 @@ export default function ContactPage() {
   return (
   <>
   <SiteLayout>
-  <ContactSection />;
+  <ContactSection />
   <ContactHero/>
   </SiteLayout>
   </>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { site } from "@/config/site";
 
 function ContactItem({ label, value }) {
   return (
@@ -248,22 +249,22 @@ export default function ContactSection() {
 
               <ContactItem
                 label="Phone"
-                value="(212) 555-0148"
+                value={site.contact.phone}
               />
 
               <ContactItem
                 label="Email"
-                value="hello@stillwatercpa.com"
+                value={site.contact.email}
               />
 
               <ContactItem
                 label="Office"
-                value="41 Bond St, New York, NY 10012"
+                value={site.contact.address}
               />
 
               <ContactItem
                 label="Hours"
-                value="Weekdays 8 to 6"
+                value="By appointment"
               />
 
             </div>

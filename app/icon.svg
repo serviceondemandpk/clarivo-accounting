@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#121612" />
-  <text x="13" y="49" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-5">C</text>
-  <path d="M39 17 22 48" fill="none" stroke="#D3A04A" stroke-linecap="round" stroke-width="5" />
-</svg>

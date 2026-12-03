@@ -1,5 +1,6 @@
 "use client";
 import { usePathname, useRouter } from "next/navigation";
+import { site } from "@/config/site";
 
 export default function ContactHero() {
     const router = useRouter();
@@ -25,7 +26,7 @@ export default function ContactHero() {
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
-          backgroundImage: "url('/images/contact-hero.jpg')",
+          backgroundImage: "url('/images/contact-hero.png')",
         }}
       />
 
@@ -61,7 +62,7 @@ export default function ContactHero() {
             </div>
 
             <p className="ml-1 text-[14px] font-medium tracking-[-0.01em] text-white/75 sm:text-[15px]">
-              Maya, Priya and Daniel take new client calls
+              Clarivo Accounting takes new client calls
             </p>
           </div>
 
@@ -94,21 +95,21 @@ export default function ContactHero() {
             </a>
 
             <a
-              href="tel:2125550148"
+              href={`tel:${site.contact.phone.replace(/[^\d+]/g, "")}`}
               className="inline-flex min-h-[48px] items-center justify-center rounded-[8px] border border-white/30 bg-white/5 px-5 text-[14px] font-semibold text-white backdrop-blur-sm transition hover:bg-white/10"
             >
-              Call (212) 555-0148
+              Call {site.contact.phone}
             </a>
 
           </div>
 
           {/* Bottom Contact Info */}
           <div className="mt-7 flex items-center justify-center gap-4 text-[13px] text-white/55">
-            <span>41 Bond St, New York</span>
+            <span>{site.contact.address}</span>
 
             <span className="h-1 w-1 rounded-full bg-white/40" />
 
-            <span>Weekdays 8 to 6</span>
+            <span>By appointment</span>
           </div>
 
         </div>

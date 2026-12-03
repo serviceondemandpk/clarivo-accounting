@@ -1,5 +1,10 @@
 export const businessTools = [
-  { name: "QuickBooks Online", mark: "qb" },
+  { name: "Tax Preparation", mark: "" },
+  { name: "IRS E-Filing", mark: "" },
+  { name: "QuickBooks Online", mark: "" },
+  { name: "Bookkeeping", mark: "" },
+  { name: "1099 Filing", mark: "" },
+  { name: "Financial Reporting", mark: "" },
 ];
 
 export const heroSlides = [
@@ -29,7 +34,7 @@ export const services = [
   {
     number: "03",
     slug: "business-accounting",
-    title: "Business Accounting Support",
+    title: "Business Accounting ",
     description: "Organized financial records and accounting support to help small businesses understand their financial performance.",
     details: ["Financial reporting", "Expense and revenue tracking", "General ledger maintenance"],
     image: "/images/clarivo-bookkeeper.jpg",
@@ -37,7 +42,7 @@ export const services = [
   {
     number: "04",
     slug: "payroll-support",
-    title: "Payroll & Compliance Support",
+    title: "Payroll & Compliance",
     description: "Payroll-related bookkeeping, expense tracking, reconciliation, and administrative record support.",
     details: ["Payroll record organization", "Payroll expense tracking", "Payroll reconciliation"],
     image: "/images/clarivo-payroll-specialist.jpg",
@@ -112,8 +117,8 @@ export const guides = [
 export const homeCopy = {
   hero: {
     proof: ["Tax preparation", "E-filing", "Bookkeeping"],
-    title: ["Tax Preparation & Bookkeeping Services", "for Individuals and Small Businesses"],
-    description: "Simplify your taxes and keep your finances organized with Clarivo Accounting. We provide tax preparation, electronic tax filing, and professional bookkeeping services for individuals, freelancers, startups, and small businesses across the United States.",
+    title: ["Tax & Accounting for Individuals", "and Small Businesses"],
+    description: "Simplify your taxes and finances with Clarivo Accounting. We offer tax preparation, e-filing, and professional bookkeeping for individuals, freelancers, startups, and small businesses across the United States.",
     primaryAction: "Get Started",
     secondaryAction: "Book a Consultation",
     footnote: "From individual tax returns to ongoing business bookkeeping, our goal is to make financial management more organized and straightforward.",
