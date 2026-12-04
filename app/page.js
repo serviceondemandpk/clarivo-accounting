@@ -12,6 +12,32 @@ import { StaticSiteLayout } from "@/components/layout/SiteLayout";
 import { site } from "@/config/site";
 import { getHomeContent, getServicePages } from "@/lib/api/content";
 import { mockHomeContent, servicePages as mockServicePages } from "@/data/mock";
+import { buildFaqSchema, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
+
+export const metadata = buildPageMetadata({
+  absoluteTitle: "Tax Preparation & Bookkeeping Services | Clarivo Accounting",
+  description:
+    "Federal & state tax preparation, IRS e-filing, monthly bookkeeping, QuickBooks Online, and small business accounting across the U.S. Book a free call.",
+  path: "/",
+  keywords: [
+    "Clarivo Accounting LLC",
+    "tax preparation services",
+    "tax e-filing services",
+    "IRS e-file tax preparation",
+    "small business bookkeeping services",
+    "monthly bookkeeping services",
+    "QuickBooks Online bookkeeping",
+    "catch-up bookkeeping",
+    "small business accounting support",
+    "individual tax return preparation",
+    "Form 1040 tax preparation",
+    "freelancer 1099 tax preparation",
+    "self-employed tax preparation",
+    "LLC and S-Corp tax return preparation",
+    "payroll bookkeeping support",
+    "Sheridan Wyoming accounting firm",
+  ],
+});
 
 export default function HomePage() {
   if (process.env.CONTENT_API_URL) return <CmsHomePage />;
@@ -25,28 +51,44 @@ async function CmsHomePage() {
 
 function HomeContent({ content, servicePages }) {
   const { homeCopy } = content;
-  const structuredData = {
+  const webPageSchema = {
     "@context": "https://schema.org",
-    "@type": "AccountingService",
-    "@id": `${site.domain}/#accountingservice`,
-    name: site.name,
+    "@type": "WebPage",
+    "@id": `${site.domain}/#webpage`,
     url: site.domain,
+    name: "Tax Preparation, IRS E-Filing & Bookkeeping Services | Clarivo Accounting LLC",
     description: site.description,
-    telephone: site.contact.phone,
-    email: site.contact.email,
-    logo: `${site.domain}/images/logo.png`,
-    image: `${site.domain}/images/clarivo-hero.jpg`,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "30 N Gould St Ste R",
-      addressLocality: "Sheridan",
-      addressRegion: "WY",
-      postalCode: "82801",
-      addressCountry: "US",
-    },
-    areaServed: { "@type": "Country", name: "United States" },
-    serviceType: ["Tax preparation", "Electronic tax filing", "Bookkeeping", "Business accounting support", "Payroll bookkeeping support"],
+    isPartOf: { "@id": `${site.domain}/#website` },
+    about: { "@id": `${site.domain}/#accountingservice` },
+    inLanguage: "en-US",
   };
+  const faqSchema = buildFaqSchema(content.faqs);
 
-  return <StaticSiteLayout footerCopy={homeCopy.footer} footerServices={servicePages.map(({ name, slug }) => ({ title: name, slug }))}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><Hero copy={homeCopy.hero} slides={content.heroSlides} /><TrustStrip copy={homeCopy.trustStrip} tools={content.businessTools} /><Services copy={homeCopy.services} services={content.services} /><Industries copy={homeCopy.industries} industries={content.industries} /><AnnualPlan copy={homeCopy.annual} milestones={content.milestones} /><ClientNotes copy={homeCopy.clientNotes} principles={content.accountingPrinciples} /><Plans copy={homeCopy.plans} plans={content.servicePlans} /><FAQs copy={homeCopy.faqs} faqs={content.faqs} /><Guides copy={homeCopy.guides} guides={content.guides} /><ContactHero /></StaticSiteLayout>;
+  return (
+    <StaticSiteLayout
+      footerCopy={homeCopy.footer}
+      footerServices={servicePages.map(({ name, slug }) => ({ title: name, slug }))}
+    >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(webPageSchema) }}
+      />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
+        />
+      )}
+      <Hero copy={homeCopy.hero} slides={content.heroSlides} />
+      <TrustStrip copy={homeCopy.trustStrip} tools={content.businessTools} />
+      <Services copy={homeCopy.services} services={content.services} />
+      <Industries copy={homeCopy.industries} industries={content.industries} />
+      <AnnualPlan copy={homeCopy.annual} milestones={content.milestones} />
+      <ClientNotes copy={homeCopy.clientNotes} principles={content.accountingPrinciples} />
+      <Plans copy={homeCopy.plans} plans={content.servicePlans} />
+      <FAQs copy={homeCopy.faqs} faqs={content.faqs} />
+      <Guides copy={homeCopy.guides} guides={content.guides} />
+      <ContactHero />
+    </StaticSiteLayout>
+  );
 }

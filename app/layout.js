@@ -1,7 +1,17 @@
 import "./globals.css";
 import "lenis/dist/lenis.css";
 import { site } from "@/config/site";
+import { buildAccountingServiceSchema, serializeJsonLd } from "@/lib/seo";
 import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
+
+const verification = {
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : {}),
+  ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+    ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } }
+    : {}),
+};
 
 export const metadata = {
   metadataBase: new URL(site.domain),
@@ -11,7 +21,7 @@ export const metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  authors: [{ name: site.name }],
+  authors: [{ name: site.name, url: site.domain }],
   creator: site.name,
   publisher: site.name,
   category: "Accounting and tax services",
@@ -21,18 +31,33 @@ export const metadata = {
     "Clarivo Accounting LLC",
     "tax preparation services",
     "tax e-filing services",
+    "online tax preparation",
+    "IRS e-file tax preparer",
     "bookkeeping services",
+    "monthly bookkeeping services",
     "bookkeeping services for small businesses",
+    "QuickBooks Online bookkeeping",
+    "catch-up bookkeeping",
     "small business accounting support",
     "small business tax preparation",
+    "LLC tax return preparation",
+    "S-Corp tax return preparation",
+    "Form 1040 tax preparation",
+    "1099 freelancer tax preparation",
+    "self-employed tax preparation",
     "payroll bookkeeping support",
-    "individual tax return preparation",
-    "freelancer tax preparation",
+    "Sheridan Wyoming accounting firm",
   ],
   icons: {
-    icon: [{ url: "/favicon.ico", type: "image/x-icon" }],
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon" },
+      { url: "/images/logo.png", type: "image/png" },
+    ],
+    apple: [{ url: "/images/logo.png", type: "image/png" }],
   },
+  manifest: "/manifest.webmanifest",
   alternates: { canonical: "/" },
+  ...(Object.keys(verification).length > 0 ? { verification } : {}),
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -40,14 +65,60 @@ export const metadata = {
     siteName: site.name,
     title: "Tax Preparation & Bookkeeping Services | Clarivo Accounting LLC",
     description: site.description,
-    images: [{ url: "/images/clarivo-hero.jpg", width: 1536, height: 1024, alt: "A tax advisor talking with a small business owner" }],
+    images: [site.defaultOgImage],
   },
-  twitter: { card: "summary_large_image", title: "Tax Preparation & Bookkeeping Services | Clarivo Accounting LLC", description: site.description, images: ["/images/clarivo-hero.jpg"] },
-  robots: { index: true, follow: true },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tax Preparation & Bookkeeping Services | Clarivo Accounting LLC",
+    description: site.description,
+    images: [site.defaultOgImage.url],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
-export const viewport = { width: "device-width", initialScale: 1 };
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0b1210",
+};
 
 export default function RootLayout({ children }) {
-  return <html lang="en"><body><SmoothScrollProvider>{children}</SmoothScrollProvider></body></html>;
+  const globalSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${site.domain}/#website`,
+        url: site.domain,
+        name: site.name,
+        alternateName: site.shortName,
+        description: site.description,
+        inLanguage: "en-US",
+        publisher: { "@id": `${site.domain}/#accountingservice` },
+      },
+      buildAccountingServiceSchema({ includeCatalog: true }),
+    ],
+  };
+
+  return (
+    <html lang="en">
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(globalSchema) }}
+        />
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+      </body>
+    </html>
+  );
 }

@@ -3,7 +3,7 @@ import ContactHero from "@/components/sections/ContactHero";
 import SiteLayout from "@/components/layout/SiteLayout";
 
 export const metadata = {
-  title: "Page Not Found | Clarivo Accounting LLC",
+  title: "Page Not Found",
   description: "The page you requested could not be found. Browse Clarivo Accounting LLC services or practical tax and bookkeeping guides.",
   robots: { index: false, follow: true },
 };

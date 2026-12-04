@@ -1,20 +1,37 @@
 import PolicyPage from "@/components/legal/PolicyPage";
 import { getLegalContent } from "@/lib/api/content";
+import { buildBreadcrumbSchema, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
 
 export async function generateMetadata() {
   const content = await getLegalContent("terms");
-  const title = `${content.metaTitle} | Clarivo Accounting LLC`;
-  return {
+  return buildPageMetadata({
     title: content.metaTitle,
     description: content.metaDescription,
+    path: "/terms-of-service",
     keywords: content.keywords,
-    alternates: { canonical: "/terms-of-service" },
-    openGraph: { type: "article", url: "/terms-of-service", title, description: content.openGraphDescription, images: [{ url: "/images/clarivo-hero.jpg", width: 1536, height: 1024, alt: "Clarivo Accounting LLC tax advisor consultation" }] },
-    twitter: { card: "summary_large_image", title, description: content.openGraphDescription, images: ["/images/clarivo-hero.jpg"] },
-  };
+    type: "article",
+  });
 }
 
 export default async function TermsOfServicePage() {
   const content = await getLegalContent("terms");
-  return <PolicyPage eyebrow={content.eyebrow} title={content.title} intro={content.intro} sections={content.sections} />;
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Terms of Use", path: "/terms-of-service" },
+  ]);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+      />
+      <PolicyPage
+        eyebrow={content.eyebrow}
+        title={content.title}
+        intro={content.intro}
+        sections={content.sections}
+      />
+    </>
+  );
 }

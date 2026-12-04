@@ -123,7 +123,7 @@ function Avatar({ src, alt }) {
       <img
         src={src}
         alt={alt}
-        className="h-full w-full object-cover"
+        width={42} height={42} loading="lazy" className="h-full w-full object-cover"
       />
     </div>
   );
