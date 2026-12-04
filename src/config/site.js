@@ -10,7 +10,7 @@ export const site = {
   },
   navigation: [
     { label: "Services", href: "/services" },
-    { label: "Guides", href: "/#guides" },
+    { label: "Guides", href: "/guides" },
     { label: "Pricing", href: "/pricing" },
     { label: "About", href: "/about" },
   ],

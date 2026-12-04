@@ -10,7 +10,7 @@ function PlanCard({ plan, index, copy }) {
       <p className="plan-card__price">{copy.price}</p>
       <span className="plan-card__caption">{copy.feeNote}</span>
       <ul>{plan.services.map((service) => <li key={service}><CheckIcon />{service}</li>)}</ul>
-      <Link className="button button-primary plan-card__cta" href="/contact">{copy.action} <ArrowIcon /></Link>
+      <Link className="button button-primary plan-card__cta" href="/contact-us">{copy.action} <ArrowIcon /></Link>
     </article>
   );
 }

@@ -7,7 +7,7 @@ import ClientNotes from "@/components/sections/ClientNotes";
 import Plans from "@/components/sections/Plans";
 import FAQs from "@/components/sections/FAQs";
 import Guides from "@/components/sections/Guides";
-import Contact from "@/components/sections/Contact";
+import ContactHero from "@/components/sections/ContactHero";
 import { StaticSiteLayout } from "@/components/layout/SiteLayout";
 import { site } from "@/config/site";
 import { getHomeContent, getServicePages } from "@/lib/api/content";
@@ -48,5 +48,5 @@ function HomeContent({ content, servicePages }) {
     serviceType: ["Tax preparation", "Electronic tax filing", "Bookkeeping", "Business accounting support", "Payroll bookkeeping support"],
   };
 
-  return <StaticSiteLayout footerCopy={homeCopy.footer} footerServices={servicePages.map(({ name, slug }) => ({ title: name, slug }))}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><Hero copy={homeCopy.hero} slides={content.heroSlides} /><TrustStrip copy={homeCopy.trustStrip} tools={content.businessTools} /><Services copy={homeCopy.services} services={content.services} /><Industries copy={homeCopy.industries} industries={content.industries} /><AnnualPlan copy={homeCopy.annual} milestones={content.milestones} /><ClientNotes copy={homeCopy.clientNotes} principles={content.accountingPrinciples} /><Plans copy={homeCopy.plans} plans={content.servicePlans} /><FAQs copy={homeCopy.faqs} faqs={content.faqs} /><Guides copy={homeCopy.guides} guides={content.guides} /><Contact actions={homeCopy.contactActions} copy={homeCopy.contact} services={content.services} /></StaticSiteLayout>;
+  return <StaticSiteLayout footerCopy={homeCopy.footer} footerServices={servicePages.map(({ name, slug }) => ({ title: name, slug }))}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><Hero copy={homeCopy.hero} slides={content.heroSlides} /><TrustStrip copy={homeCopy.trustStrip} tools={content.businessTools} /><Services copy={homeCopy.services} services={content.services} /><Industries copy={homeCopy.industries} industries={content.industries} /><AnnualPlan copy={homeCopy.annual} milestones={content.milestones} /><ClientNotes copy={homeCopy.clientNotes} principles={content.accountingPrinciples} /><Plans copy={homeCopy.plans} plans={content.servicePlans} /><FAQs copy={homeCopy.faqs} faqs={content.faqs} /><Guides copy={homeCopy.guides} guides={content.guides} /><ContactHero /></StaticSiteLayout>;
 }

@@ -6,11 +6,11 @@ import { site } from "@/config/site";
 function ContactItem({ label, value }) {
   return (
     <div className="border-b border-[#28312e] py-4">
-      <p className="mb-2 text-[12px] font-medium text-[#777d7a]">
+      <p className="mb-2 text-[14px] font-medium text-[#929996]">
         {label}
       </p>
 
-      <p className="text-[16px] font-semibold tracking-[-0.01em] text-[#f0f1f0]">
+      <p className="text-[18px] font-semibold tracking-[-0.01em] text-[#f0f1f0]">
         {value}
       </p>
     </div>
@@ -204,14 +204,14 @@ export default function ContactSection() {
 
             {/* Heading */}
 
-            <h2
+            <h1
               className="
-                text-[48px]
+                page-title
+                text-[clamp(2rem,7.5vw,2.8rem)]
                 font-medium
                 leading-[1.02]
                 tracking-[-0.04em]
-                sm:text-[58px]
-                lg:text-[58px]
+                md:text-[2.75rem]
               "
             >
               <span className="block text-[#f4f5f4]">
@@ -225,7 +225,7 @@ export default function ContactSection() {
               <span className="block text-[#727775]">
                 or just ask a question
               </span>
-            </h2>
+            </h1>
 
             {/* Description */}
 

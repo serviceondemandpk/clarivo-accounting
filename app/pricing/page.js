@@ -3,8 +3,8 @@ import SiteLayout from "@/components/layout/SiteLayout";
 import SectionHeading from "@/components/ui/SectionHeading";
 
 export const metadata = {
-  title: { absolute: "Tax Preparation & Bookkeeping Pricing | Clarivo Accounting" },
-  description: "Explore Clarivo Accounting's tax preparation and bookkeeping services. Request a customized quote based on your filing and accounting requirements.",
+  title: { absolute: "Tax Preparation & Bookkeeping Pricing | Clarivo Accounting LLC" },
+  description: "Explore Clarivo Accounting LLC's tax preparation and bookkeeping services. Request a customized quote based on your filing and accounting requirements.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -52,7 +52,7 @@ export default function PricingPage() {
               <article className="service-card" key={option.title}>
                 <h2 className="font-display text-2xl text-ink">{option.title}</h2>
                 <p className="mt-4 leading-relaxed text-muted">{option.description}</p>
-                <Link className="mt-7 inline-flex font-medium text-forest underline underline-offset-4" href="/contact">{option.action}</Link>
+                <Link className="mt-7 inline-flex font-medium text-forest underline underline-offset-4" href="/contact-us">{option.action}</Link>
               </article>
             ))}
           </div>

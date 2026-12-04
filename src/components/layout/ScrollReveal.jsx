@@ -17,9 +17,8 @@ export default function ScrollReveal() {
 
   useEffect(() => {
     const heroSection = document.querySelector(".hero");
-    const nextSection = document.querySelector(".team-section");
     const industriesSection = document.querySelector(".industries-section");
-    if (!heroSection && (!nextSection || !industriesSection)) return undefined;
+    if (!heroSection && !industriesSection) return undefined;
     const root = document.documentElement;
 
     let frame = 0;
@@ -28,10 +27,12 @@ export default function ScrollReveal() {
       const viewportHeight = window.innerHeight;
       let transitionProgress = 0;
 
-      if (nextSection && industriesSection) {
-        const sectionTop = nextSection.getBoundingClientRect().top;
-        const transitionStart = viewportHeight * 1.55;
-        const transitionEnd = viewportHeight * 1.02;
+      if (industriesSection) {
+        const sectionTop = industriesSection.getBoundingClientRect().top;
+        // Start as Who we serve enters the viewport and finish as its heading
+        // moves into the upper third of the screen.
+        const transitionStart = viewportHeight;
+        const transitionEnd = viewportHeight * 0.35;
         transitionProgress = Math.min(1, Math.max(0, (transitionStart - sectionTop) / (transitionStart - transitionEnd)));
         root.style.setProperty("--scroll-theme-progress", `${(transitionProgress * 100).toFixed(2)}%`);
       }
@@ -40,6 +41,7 @@ export default function ScrollReveal() {
       const heroProgress = Math.min(1, Math.max(0, heroBottom / (viewportHeight * 0.45)));
       const navbarProgress = Math.max(transitionProgress, heroProgress);
       root.style.setProperty("--navbar-theme-progress", `${(navbarProgress * 100).toFixed(2)}%`);
+      root.style.setProperty("--navbar-theme-progress-opacity", navbarProgress.toFixed(4));
     };
     const scheduleThemeUpdate = () => {
       if (!frame) frame = window.requestAnimationFrame(updateTheme);
@@ -55,6 +57,7 @@ export default function ScrollReveal() {
       if (frame) window.cancelAnimationFrame(frame);
       root.style.removeProperty("--scroll-theme-progress");
       root.style.removeProperty("--navbar-theme-progress");
+      root.style.removeProperty("--navbar-theme-progress-opacity");
     };
   }, [pathname]);
 

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import OptimizedImage from "@/components/ui/OptimizedImage";
@@ -56,7 +56,7 @@ export default function HeroCarousel({ slides: heroSlides }) {
 
   return (
     <>
-      <div aria-label="Featured Clarivo Accounting images" aria-roledescription="carousel" className="hero-carousel" role="region">
+      <div aria-label="Featured Clarivo Accounting LLC images" aria-roledescription="carousel" className="hero-carousel" role="region">
         <div
           className="hero-carousel__track"
           onTransitionEnd={handleTrackTransitionEnd}

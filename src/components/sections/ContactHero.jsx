@@ -1,11 +1,10 @@
 "use client";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { site } from "@/config/site";
 
-export default function ContactHero() {
-    const router = useRouter();
+export default function ContactHero({ headingAs: Heading = "h2" }) {
   const pathname = usePathname();
-    const handleConsultationClick = (e) => {
+  const handleConsultationClick = (e) => {
     if (pathname === "/contact-us") {
       e.preventDefault();
 
@@ -21,7 +20,7 @@ export default function ContactHero() {
   };
   
   return (
-    <section className="relative min-h-[780px] overflow-hidden bg-[#0b0f0d]">
+    <section className="relative min-h-[700px] overflow-hidden bg-[#0b0f0d] sm:min-h-[780px]">
       {/* Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center"
@@ -37,7 +36,7 @@ export default function ContactHero() {
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/55" />
 
       {/* Content */}
-      <div className="relative z-10 flex min-h-[780px] items-center justify-center px-5 py-24 sm:px-8">
+      <div className="relative z-10 flex min-h-[700px] items-center justify-center px-5 py-20 sm:min-h-[780px] sm:px-8 sm:py-24">
         <div className="mx-auto flex max-w-[850px] flex-col items-center text-center">
 
           {/* Team / Avatar Row */}
@@ -62,12 +61,12 @@ export default function ContactHero() {
             </div>
 
             <p className="ml-1 text-[14px] font-medium tracking-[-0.01em] text-white/75 sm:text-[15px]">
-              Clarivo Accounting takes new client calls
+              Clarivo Accounting LLC takes new client calls
             </p>
           </div>
 
           {/* Heading */}
-          <h1 className="max-w-[700px] text-[58px] font-medium leading-[0.98] tracking-[-0.055em] sm:text-[76px] lg:text-[82px]">
+          <Heading className="page-title max-w-[700px]">
             <span className="block text-white">
               Talk to a CPA
             </span>
@@ -75,7 +74,7 @@ export default function ContactHero() {
             <span className="block text-white/55">
               this week
             </span>
-          </h1>
+          </Heading>
 
           {/* Description */}
           <p className="mt-8 max-w-[650px] text-[16px] leading-[1.55] tracking-[-0.01em] text-white/75 sm:text-[18px]">
@@ -84,19 +83,19 @@ export default function ContactHero() {
           </p>
 
           {/* Buttons */}
-          <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
+          <div className="mt-10 flex flex-col items-center gap-3 md:flex-row">
             
             <a
             href="/contact-us"
               onClick={handleConsultationClick}
-              className="inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-[8px] bg-white px-5 text-[14px] font-semibold text-[#151916] transition hover:bg-white/90"
+              className="inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-[8px] bg-white px-5 text-base font-semibold text-[#151916] transition hover:bg-white/90 sm:text-lg"
             >
               Book a free consultation
             </a>
 
             <a
               href={`tel:${site.contact.phone.replace(/[^\d+]/g, "")}`}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-[8px] border border-white/30 bg-white/5 px-5 text-[14px] font-semibold text-white backdrop-blur-sm transition hover:bg-white/10"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-[8px] border border-white/30 bg-white/5 px-5 text-base font-semibold text-white backdrop-blur-sm transition hover:bg-white/10 sm:text-lg"
             >
               Call {site.contact.phone}
             </a>
@@ -104,10 +103,10 @@ export default function ContactHero() {
           </div>
 
           {/* Bottom Contact Info */}
-          <div className="mt-7 flex items-center justify-center gap-4 text-[13px] text-white/55">
+          <div className="mt-7 flex flex-col items-center justify-center gap-2 text-center text-[15px] text-white/65 sm:flex-row sm:gap-4">
             <span>{site.contact.address}</span>
 
-            <span className="h-1 w-1 rounded-full bg-white/40" />
+            <span className="hidden h-1 w-1 rounded-full bg-white/40 sm:block" />
 
             <span>By appointment</span>
           </div>

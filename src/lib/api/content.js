@@ -1,6 +1,6 @@
 import "server-only";
 
-import { legalPages, mockHomeContent, servicePages } from "@/data/mock";
+import { guidePages, legalPages, mockHomeContent, servicePages } from "@/data/mock";
 
 const apiBaseUrl = process.env.CONTENT_API_URL?.replace(/\/$/, "");
 
@@ -29,9 +29,18 @@ export function getServicePages() {
   return getContent("/content/services", servicePages);
 }
 
+export function getGuidePages() {
+  return getContent("/content/guides", guidePages);
+}
+
 export async function getServicePage(slug) {
   const pages = await getServicePages();
   return pages.find((service) => service.slug === slug) ?? null;
+}
+
+export async function getGuidePage(slug) {
+  const pages = await getGuidePages();
+  return pages.find((guide) => guide.slug === slug) ?? null;
 }
 
 export function getLegalContent(page) {

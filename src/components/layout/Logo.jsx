@@ -5,7 +5,8 @@ import { site } from "@/config/site";
 export default function Logo({ priority = false, ariaLabel = `${site.name} home` }) {
   return (
     <Link href="/" aria-label={ariaLabel} className="brand-logo">
-      <Image alt="Clarivo Accounting logo" aria-hidden="true" className="brand-logo__image" height={682} priority={priority} src="/images/logo.png" width={2048} />
+      <Image alt="" aria-hidden="true" className="brand-logo__image brand-logo__image--dark" fill priority={priority} sizes="128px" src="/images/logo.png" />
+      <Image alt="" aria-hidden="true" className="brand-logo__image brand-logo__image--light" fill priority={priority} sizes="128px" src="/images/LightLogo.png" />
     </Link>
   );
 }

@@ -21,7 +21,7 @@ export default function Services({ copy, services }) {
     <section className="section-space section-paper services-section" id="services">
       <div className="container">
         <div className="section-intro section-intro--split">
-          <h2 className="text-ink">{copy.title[0]}<br /><span>{copy.title[1]}</span></h2>
+          <h2 className="section-title text-ink">{copy.title[0]}<br /><span>{copy.title[1]}</span></h2>
           <p className="section-intro__aside">{copy.description}</p>
         </div>
         <div className="services-showcase">
@@ -41,8 +41,8 @@ export default function Services({ copy, services }) {
             })}
           </div>
           <div className="services-showcase__image">
-            {previousService && previousIndex !== activeIndex && <div aria-hidden="true" className="services-showcase__image-layer services-showcase__image-layer--previous" key={previousService.slug}><OptimizedImage alt={`${previousService.title} support at Clarivo Accounting`} className="object-cover" fill sizes="(max-width: 1024px) 90vw, 44vw" src={previousService.image} /></div>}
-            <div className="services-showcase__image-layer services-showcase__image-layer--current" key={activeService.slug}><OptimizedImage alt={`${activeService.title} support at Clarivo Accounting`} className="object-cover" fill sizes="(max-width: 1024px) 90vw, 44vw" src={activeService.image} /></div>
+            {previousService && previousIndex !== activeIndex && <div aria-hidden="true" className="services-showcase__image-layer services-showcase__image-layer--previous" key={previousService.slug}><OptimizedImage alt={`${previousService.title} support at Clarivo Accounting LLC`} className="object-cover" fill sizes="(max-width: 1024px) 90vw, 44vw" src={previousService.image} /></div>}
+            <div className="services-showcase__image-layer services-showcase__image-layer--current" key={activeService.slug}><OptimizedImage alt={`${activeService.title} support at Clarivo Accounting LLC`} className="object-cover" fill sizes="(max-width: 1024px) 90vw, 44vw" src={activeService.image} /></div>
           </div>
         </div>
       </div>

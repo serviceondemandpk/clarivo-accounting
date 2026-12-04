@@ -1,3 +1,5 @@
+import { guidePages } from "@/data/mock/guides";
+
 export const businessTools = [
   { name: "Tax Preparation", mark: "" },
   { name: "IRS E-Filing", mark: "" },
@@ -71,7 +73,7 @@ export const milestones = [
 ];
 
 export const faqs = [
-  { question: "Do you provide both tax preparation and bookkeeping services?", answer: "Yes. Clarivo Accounting offers tax preparation, e-filing, and bookkeeping services for individuals and businesses." },
+  { question: "Do you provide both tax preparation and bookkeeping services?", answer: "Yes. Clarivo Accounting LLC offers tax preparation, e-filing, and bookkeeping services for individuals and businesses." },
   { question: "Do you serve clients across the United States?", answer: "Yes. We provide remote services to eligible clients throughout the United States." },
   { question: "Do you work with LLCs and small businesses?", answer: "Yes. Our services are designed to support eligible LLCs, startups, freelancers, and small businesses." },
   { question: "Do you provide individual tax preparation?", answer: "Yes. We offer individual tax return preparation services based on each client's tax situation and filing requirements." },
@@ -107,18 +109,23 @@ export const servicePlans = [
   },
 ];
 
-export const guides = [
-  { category: "Tax preparation", title: "Getting ready for your tax return conversation", detail: "A simple overview of the information that can help make a tax preparation conversation more useful.", image: "/images/clarivo-industry-creative.jpg", alt: "Small business owner working at a computer in a creative studio.", href: "/services/tax-preparation" },
-  { category: "Bookkeeping", title: "What organized monthly books can show you", detail: "Learn how consistent records can help you follow business income and costs through the year.", image: "/images/clarivo-tax-calculator.jpg", alt: "Calculator and tax paperwork laid out on a desk.", href: "/services/bookkeeping" },
-  { category: "Payroll support", title: "Questions to ask about payroll records", detail: "A starting point for understanding how payroll information connects with your books.", image: "/images/clarivo-industry-startup.jpg", alt: "Startup team reviewing information together on a laptop.", href: "/services/payroll-support" },
-];
+export const guides = guidePages.map(({ slug, category, title, detail, readTime, image, alt }) => ({
+  slug,
+  category,
+  title,
+  detail,
+  readTime,
+  image,
+  alt,
+  href: `/guides/${slug}`,
+}));
 
 // Changeable section copy is kept with the local content so a CMS/API can replace it.
 export const homeCopy = {
   hero: {
     proof: ["Tax preparation", "E-filing", "Bookkeeping"],
     title: ["Tax & Accounting for Individuals", "and Small Businesses"],
-    description: "Simplify your taxes and finances with Clarivo Accounting. We offer tax preparation, e-filing, and professional bookkeeping for individuals, freelancers, startups, and small businesses across the United States.",
+    description: "Simplify your taxes and finances with Clarivo Accounting LLC. We offer tax preparation, e-filing, and professional bookkeeping for individuals, freelancers, startups, and small businesses across the United States.",
     primaryAction: "Get Started",
     secondaryAction: "Book a Consultation",
     footnote: "From individual tax returns to ongoing business bookkeeping, our goal is to make financial management more organized and straightforward.",
@@ -135,7 +142,7 @@ export const homeCopy = {
     description: "We explain the information needed, service scope, pricing, and expected timeline before work begins.",
   },
   clientNotes: {
-    eyebrow: "Why choose Clarivo Accounting?",
+    eyebrow: "Why choose Clarivo Accounting LLC?",
     title: "Practical support for your tax and financial records.",
     description: "Our approach focuses on organized documentation, clear communication, and support designed around your requirements.",
   },
@@ -165,25 +172,25 @@ export const homeCopy = {
   contact: {
     eyebrow: "Get started",
     title: ["Ready to get your taxes", "and books organized?"],
-    description: "Contact Clarivo Accounting to discuss your tax preparation or bookkeeping requirements.",
+    description: "Contact Clarivo Accounting LLC to discuss your tax preparation or bookkeeping requirements.",
   },
   footer: {
-    description: "Clarivo Accounting LLC provides tax preparation, e-filing, bookkeeping, and accounting support.",
+    description: "Clarivo Accounting LLC helps individuals, freelancers, and small businesses with tax preparation, federal and state e-filing, monthly bookkeeping, and practical accounting support across the United States.",
     note: "Tax preparation | E-filing | Bookkeeping | Accounting support",
   },
   trustStrip: { label: "Bookkeeping software we support" },
   contactActions: { explore: "Browse accounting services", request: "Get started" },
   serviceIndex: {
-    metaTitle: "Tax Preparation, E-Filing & Bookkeeping Services | Clarivo Accounting",
-    metaDescription: "Browse Clarivo Accounting's tax preparation, e-filing, bookkeeping, business accounting, and payroll support services.",
-    eyebrow: "Clarivo Accounting services",
+    metaTitle: "Tax Preparation, E-Filing & Bookkeeping Services | Clarivo Accounting LLC",
+    metaDescription: "Browse Clarivo Accounting LLC's tax preparation, e-filing, bookkeeping, business accounting, and payroll support services.",
+    eyebrow: "Clarivo Accounting LLC services",
     title: "Tax preparation, e-filing, and bookkeeping.",
     description: "Explore services for individuals, freelancers, and eligible businesses across the United States.",
     cardLabel: "SERVICE",
     action: "Learn more",
   },
   serviceDetail: {
-    eyebrow: "Clarivo Accounting service",
+    eyebrow: "Clarivo Accounting LLC service",
     requestAction: "Contact us",
     helpEyebrow: "Service details",
     helpTitle: "Support based on your requirements.",

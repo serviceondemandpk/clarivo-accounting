@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { site } from "@/config/site";
 
 export async function POST(request) {
   try {
@@ -43,10 +44,10 @@ export async function POST(request) {
     }
 
     const apiKey = process.env.RESEND_API_KEY;
-    const contactEmail = process.env.CONTACT_EMAIL;
+    const contactEmail = process.env.CONTACT_EMAIL || site.contact.email;
 
-    if (!apiKey || !contactEmail) {
-      console.error("Contact API configuration error: RESEND_API_KEY and CONTACT_EMAIL are required.");
+    if (!apiKey) {
+      console.error("Contact API configuration error: RESEND_API_KEY is required.");
 
       return Response.json(
         {
@@ -76,7 +77,7 @@ export async function POST(request) {
        *
        * hello@yourdomain.com
        */
-      from: "Website Contact <onboarding@resend.dev>",
+      from: process.env.RESEND_FROM_EMAIL || "Website Contact <onboarding@resend.dev>",
 
       to: [contactEmail],
 

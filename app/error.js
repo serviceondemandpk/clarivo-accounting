@@ -1,19 +1,38 @@
 "use client";
 
 import Link from "next/link";
+import ContactHero from "@/components/sections/ContactHero";
+import Footer from "@/components/layout/Footer";
+import Header from "@/components/layout/Header";
+import { homeCopy } from "@/data/mock/home";
+import { servicePages } from "@/data/mock/servicePages";
 
-export default function ErrorPage({ reset }) {
+const footerServices = servicePages.map(({ name, slug }) => ({ title: name, slug }));
+
+export default function ErrorPage() {
   return (
-    <main className="grid min-h-[70vh] place-items-center bg-canvas px-6 py-20 text-ink">
-      <section className="max-w-xl text-center">
-        <p className="eyebrow">Something went wrong</p>
-        <h1 className="mt-5 font-display text-heading md:text-heading-tablet">We couldn’t load this page.</h1>
-        <p className="mt-5 leading-relaxed text-muted">Try loading the page again. If it keeps happening, return to the homepage and try again later.</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <button className="button button-dark" onClick={() => reset()} type="button">Try again</button>
-          <Link className="button border border-line text-ink" href="/">Go to homepage</Link>
-        </div>
-      </section>
-    </main>
+    <>
+      <Header />
+      <main>
+        <section className="grid min-h-[72vh] place-items-center bg-forestDeep px-6 pb-16 pt-32 text-paper sm:px-10">
+          <div className="max-w-2xl text-center">
+            <p className="eyebrow text-mint">404</p>
+            <h1 className="page-title mt-6 text-[clamp(2.75rem,6vw,4.5rem)] leading-[1.04]">
+              <span className="block">This page moved</span>
+              <span className="block text-white/45">or never existed</span>
+            </h1>
+            <p className="mx-auto mt-7 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+              The link may be old, or the page may have a new address. These are good places to start.
+            </p>
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
+              <Link className="button button-primary min-h-14 px-7 text-sm" href="/">Back to home</Link>
+              <Link className="button min-h-14 bg-surface px-7 text-sm text-paper hover:bg-white/10" href="/guides">Read our guides</Link>
+            </div>
+          </div>
+        </section>
+        <ContactHero />
+      </main>
+      <Footer copy={homeCopy.footer} services={footerServices} />
+    </>
   );
 }
