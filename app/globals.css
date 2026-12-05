@@ -1009,6 +1009,7 @@ html.scroll-motion-ready [data-scroll-reveal="visible"] {
     @apply text-mint;
   }
 
+  .plans-section .section-heading h1 span,
   .plans-section .section-heading h2 span {
     color: rgb(248 247 242 / 56%);
   }
@@ -1100,6 +1101,19 @@ html.scroll-motion-ready [data-scroll-reveal="visible"] {
 
   .plan-addons i {
     @apply h-1 w-1 rounded-full bg-mint;
+  }
+
+  .pricing-page__plans {
+    padding-top: clamp(6rem, 8vh, 7rem);
+    padding-bottom: clamp(3rem, 5vw, 4rem);
+  }
+
+  .pricing-page__plans .plan-grid {
+    margin-top: 2rem;
+  }
+
+  .pricing-page__plans .plan-card {
+    min-height: 24rem;
   }
 
 /* FAQs, guides, contact form, and detail components. */

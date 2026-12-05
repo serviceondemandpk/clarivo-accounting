@@ -15,10 +15,15 @@ function PlanCard({ plan, index, copy }) {
   );
 }
 
-export default function Plans({ copy, plans: servicePlans }) {
+export default function Plans({
+  copy,
+  plans: servicePlans,
+  className = "",
+  headingAs = "h2",
+}) {
   return (
-    <section className="plans-section section-dark" id="plans">
-      <div className="container"><SectionHeading eyebrow={copy.eyebrow} title={copy.title} description={copy.description} dark />
+    <section className={`plans-section section-dark ${className}`} id="plans">
+      <div className="container"><SectionHeading as={headingAs} eyebrow={copy.eyebrow} title={copy.title} description={copy.description} dark />
         <div className="plan-grid">{servicePlans.map((plan, index) => <PlanCard copy={copy} index={index} key={plan.name} plan={plan} />)}</div>
         <div className="plan-addons"><span>{copy.addOnsLabel}</span><p>{copy.addOns.map((item, index) => <span key={item}>{index > 0 && <i />} {item}</span>)}</p></div>
       </div>

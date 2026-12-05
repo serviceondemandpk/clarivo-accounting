@@ -1,9 +1,15 @@
-import Link from "next/link";
-import SiteLayout from "@/components/layout/SiteLayout";
+import FAQs from "@/components/sections/FAQs";
 import ContactHero from "@/components/sections/ContactHero";
-import SectionHeading from "@/components/ui/SectionHeading";
+import Plans from "@/components/sections/Plans";
+import { StaticSiteLayout } from "@/components/layout/SiteLayout";
 import { site } from "@/config/site";
-import { buildBreadcrumbSchema, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
+import { getHomeContent, getServicePages } from "@/lib/api/content";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageMetadata,
+  serializeJsonLd,
+} from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   absoluteTitle: "Tax Preparation & Bookkeeping Pricing | Clarivo Accounting",
@@ -64,7 +70,35 @@ const pricingOptions = [
   },
 ];
 
-export default function PricingPage() {
+const pricingFaqs = [
+  {
+    question: "How is tax preparation pricing determined?",
+    answer:
+      "Quotes depend on the return type, income sources, state filings, business activity, and the complexity of your records.",
+  },
+  {
+    question: "What affects the cost of monthly bookkeeping?",
+    answer:
+      "We consider transaction volume, the number of financial accounts, your bookkeeping workflow, and the reports you need.",
+  },
+  {
+    question: "Can you help with overdue or disorganized books?",
+    answer:
+      "Yes. Catch-up and cleanup work is scoped around how many months need attention, the number of accounts, and the condition of the records.",
+  },
+  {
+    question: "Will I know the price before work begins?",
+    answer:
+      "Yes. We review your requirements and confirm the service scope and quote before starting the work.",
+  },
+];
+
+export default async function PricingPage() {
+  const [content, servicePages] = await Promise.all([
+    getHomeContent(),
+    getServicePages(),
+  ]);
+  const { homeCopy } = content;
   const pricingSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -88,9 +122,27 @@ export default function PricingPage() {
     { name: "Home", path: "/" },
     { name: "Pricing", path: "/pricing" },
   ]);
+  const faqSchema = buildFaqSchema(pricingFaqs);
+  const planCopy = {
+    ...homeCopy.plans,
+    title: ["Clear pricing.", "Built around your needs."],
+    description:
+      "Every quote reflects the service and records involved. We confirm the scope and fee before work begins.",
+  };
+  const faqCopy = {
+    ...homeCopy.faqs,
+    title: ["Questions about", "pricing"],
+    description:
+      "Learn what goes into a quote for tax preparation, bookkeeping, and accounting support.",
+    prompt: "Need help choosing a service?",
+    action: "Talk to our team",
+  };
 
   return (
-    <SiteLayout>
+    <StaticSiteLayout
+      footerCopy={homeCopy.footer}
+      footerServices={servicePages.map(({ name, slug }) => ({ title: name, slug }))}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(pricingSchema) }}
@@ -99,39 +151,22 @@ export default function PricingPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
-      <section className="bg-canvas py-section">
-        <div className="container">
-          <SectionHeading
-            as="h1"
-            eyebrow="Pricing"
-            title="Transparent pricing for tax and bookkeeping services."
-            description="Every individual and business has different financial and reporting requirements. Our pricing depends on the type of service, complexity, transaction volume, and documentation involved."
-          />
-          <div className="mt-14 grid gap-4 md:grid-cols-2">
-            {pricingOptions.map((option) => (
-              <article className="service-card" key={option.title}>
-                <h2 className="font-display text-2xl text-ink">{option.title}</h2>
-                <p className="mt-4 leading-relaxed text-muted">{option.description}</p>
-                <div className="mt-7 flex flex-wrap items-center gap-5">
-                  <Link
-                    className="inline-flex font-medium text-forest underline underline-offset-4"
-                    href="/contact-us"
-                  >
-                    {option.action}
-                  </Link>
-                  <Link
-                    className="inline-flex text-sm font-medium text-muted underline underline-offset-4 hover:text-ink"
-                    href={option.serviceHref}
-                  >
-                    {option.serviceLabel}
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-      <ContactHero />
-    </SiteLayout>
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
+        />
+      )}
+      <Plans
+        className="pricing-page__plans"
+        copy={planCopy}
+        headingAs="h1"
+        plans={content.servicePlans}
+      />
+      <FAQs copy={faqCopy} faqs={pricingFaqs} />
+      <div id="contact">
+        <ContactHero compact />
+      </div>
+    </StaticSiteLayout>
   );
 }
