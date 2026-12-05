@@ -50,10 +50,11 @@ export const metadata = {
   ],
   icons: {
     icon: [
-      { url: "/favicon.ico", type: "image/x-icon" },
-      { url: "/images/logo.png", type: "image/png" },
+      { url: "/images/icon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/images/icon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/images/icon-192x192.png", sizes: "192x192", type: "image/png" },
     ],
-    apple: [{ url: "/images/logo.png", type: "image/png" }],
+    apple: [{ url: "/images/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/manifest.webmanifest",
   alternates: { canonical: "/" },
