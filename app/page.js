@@ -15,27 +15,21 @@ import { mockHomeContent, servicePages as mockServicePages } from "@/data/mock";
 import { buildFaqSchema, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  absoluteTitle: "Tax Preparation & Bookkeeping Services | Clarivo Accounting",
+  absoluteTitle: "Online Bookkeeping & Tax Preparation | Clarivo Accounting",
   description:
-    "Federal & state tax preparation, IRS e-filing, monthly bookkeeping, QuickBooks Online, and small business accounting across the U.S. Book a free call.",
+    "Remote US online bookkeeping, QuickBooks Online cleanup, small business tax planning, LLC & S-Corp tax preparation, and IRS e-filing. Book a free call.",
   path: "/",
   keywords: [
-    "Clarivo Accounting LLC",
-    "tax preparation services",
-    "tax e-filing services",
-    "IRS e-file tax preparation",
+    "online bookkeeping services",
     "small business bookkeeping services",
     "monthly bookkeeping services",
+    "small business tax preparation",
+    "small business tax planning",
     "QuickBooks Online bookkeeping",
     "catch-up bookkeeping",
-    "small business accounting support",
-    "individual tax return preparation",
-    "Form 1040 tax preparation",
-    "freelancer 1099 tax preparation",
-    "self-employed tax preparation",
-    "LLC and S-Corp tax return preparation",
-    "payroll bookkeeping support",
-    "Sheridan Wyoming accounting firm",
+    "ecommerce Shopify bookkeeping",
+    "LLC and S-Corp tax preparation",
+    "Clarivo Accounting LLC",
   ],
 });
 
@@ -56,7 +50,7 @@ function HomeContent({ content, servicePages }) {
     "@type": "WebPage",
     "@id": `${site.domain}/#webpage`,
     url: site.domain,
-    name: "Tax Preparation, IRS E-Filing & Bookkeeping Services | Clarivo Accounting LLC",
+    name: "Online Bookkeeping & Small Business Tax Services | Clarivo Accounting LLC",
     description: site.description,
     isPartOf: { "@id": `${site.domain}/#website` },
     about: { "@id": `${site.domain}/#accountingservice` },
@@ -87,8 +81,8 @@ function HomeContent({ content, servicePages }) {
       <ClientNotes copy={homeCopy.clientNotes} principles={content.accountingPrinciples} />
       <Plans copy={homeCopy.plans} plans={content.servicePlans} />
       <FAQs copy={homeCopy.faqs} faqs={content.faqs} />
-      <Guides copy={homeCopy.guides} guides={content.guides} />
-      <ContactHero />
+      <Guides copy={homeCopy.guides} guides={content.guides} actionHref="/guides" actionLabel="Browse all guides" />
+      <ContactHero id="contact" />
     </StaticSiteLayout>
   );
 }

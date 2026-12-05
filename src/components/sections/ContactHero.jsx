@@ -1,8 +1,9 @@
 "use client";
 import { usePathname } from "next/navigation";
+import OptimizedImage from "@/components/ui/OptimizedImage";
 import { site } from "@/config/site";
 
-export default function ContactHero({ headingAs: Heading = "h2", compact = false }) {
+export default function ContactHero({ headingAs: Heading = "h2", compact = false, id }) {
   const pathname = usePathname();
   const sectionHeight = compact
     ? "min-h-[430px] sm:min-h-[470px]"
@@ -22,15 +23,17 @@ export default function ContactHero({ headingAs: Heading = "h2", compact = false
       }
     }
   };
-  
+
   return (
-    <section className={`relative ${sectionHeight} overflow-hidden bg-[#0b0f0d]`}>
+    <section id={id} className={`relative ${sectionHeight} overflow-hidden bg-[#0b0f0d]`}>
       {/* Background Image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/images/contact-hero.png')",
-        }}
+      <OptimizedImage
+        alt=""
+        aria-hidden="true"
+        className="object-cover object-center"
+        fill
+        sizes="100vw"
+        src="/images/contact-hero.png"
       />
 
       {/* Dark Overlay */}
@@ -45,22 +48,22 @@ export default function ContactHero({ headingAs: Heading = "h2", compact = false
 
           {/* Team / Avatar Row */}
           <div className={`${compact ? "mb-5" : "mb-8"} flex items-center justify-center gap-3`}>
-            
+
             {/* Avatars */}
             <div className="flex -space-x-2">
               <Avatar
                 src="/images/avatar-1.jpg"
-                alt="Maya"
+                alt="Clarivo advisor"
               />
 
               <Avatar
                 src="/images/avatar-2.jpg"
-                alt="Priya"
+                alt="Clarivo bookkeeper"
               />
 
               <Avatar
                 src="/images/avatar-3.jpg"
-                alt="Daniel"
+                alt="Clarivo tax specialist"
               />
             </div>
 
@@ -74,7 +77,7 @@ export default function ContactHero({ headingAs: Heading = "h2", compact = false
           {/* Heading */}
           <Heading className="page-title max-w-[700px]">
             <span className="block text-white">
-              Talk to a CPA
+              Talk to our team
             </span>
 
             <span className="block text-white/55">
@@ -90,9 +93,9 @@ export default function ContactHero({ headingAs: Heading = "h2", compact = false
 
           {/* Buttons */}
           <div className={`${compact ? "mt-7" : "mt-10"} flex flex-col items-center gap-3 md:flex-row`}>
-            
+
             <a
-            href="/contact-us"
+              href="/contact-us"
               onClick={handleConsultationClick}
               className="inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-[8px] bg-white px-5 text-base font-semibold text-[#151916] transition hover:bg-white/90 sm:text-lg"
             >

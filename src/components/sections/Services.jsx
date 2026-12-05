@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import OptimizedImage from "@/components/ui/OptimizedImage";
+import { specializedServiceLinks } from "@/data/mock/home";
 
 export default function Services({ copy, services }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -44,6 +45,17 @@ export default function Services({ copy, services }) {
             {previousService && previousIndex !== activeIndex && <div aria-hidden="true" className="services-showcase__image-layer services-showcase__image-layer--previous" key={previousService.slug}><OptimizedImage alt={`${previousService.title} support at Clarivo Accounting LLC`} className="object-cover" fill sizes="(max-width: 1024px) 90vw, 44vw" src={previousService.image} /></div>}
             <div className="services-showcase__image-layer services-showcase__image-layer--current" key={activeService.slug}><OptimizedImage alt={`${activeService.title} support at Clarivo Accounting LLC`} className="object-cover" fill sizes="(max-width: 1024px) 90vw, 44vw" src={activeService.image} /></div>
           </div>
+        </div>
+        <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-ink/10 pt-6">
+          <span className="font-mono text-[.6875rem] font-medium uppercase tracking-eyebrow text-muted">Specialized services</span>
+          {specializedServiceLinks.map((item) => (
+            <Link className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 px-3.5 py-1.5 text-xs font-medium text-ink transition hover:border-forest hover:text-forest" href={`/services/${item.slug}`} key={item.slug}>
+              {item.label} <ArrowIcon className="h-3.5 w-3.5" />
+            </Link>
+          ))}
+          <Link className="sm:ml-auto inline-flex items-center gap-1.5 text-xs font-semibold text-forest hover:underline" href="/services">
+            View all 8 services <ArrowIcon className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
     </section>

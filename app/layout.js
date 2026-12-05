@@ -1,8 +1,20 @@
+import localFont from "next/font/local";
 import "./globals.css";
 import "lenis/dist/lenis.css";
 import { site } from "@/config/site";
 import { buildAccountingServiceSchema, serializeJsonLd } from "@/lib/seo";
 import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
+
+const generalSans = localFont({
+  src: [
+    { path: "./fonts/general-sans-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/general-sans-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/general-sans-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/general-sans-700.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-general-sans",
+  display: "swap",
+});
 
 const verification = {
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
@@ -112,7 +124,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${generalSans.variable} ${generalSans.className}`}>
       <body>
         <script
           type="application/ld+json"

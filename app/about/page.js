@@ -11,28 +11,28 @@ const serviceAreas = [
     number: "01",
     title: "Tax preparation & e-filing",
     description:
-      "Individual, freelancer, self-employed, and eligible small business tax return preparation with federal and state e-filing support.",
+      "Form 1040, Schedule C, LLC, Form 1065 partnership, and Form 1120-S tax preparation with federal and state IRS e-filing.",
     href: "/services/tax-preparation",
   },
   {
     number: "02",
-    title: "Bookkeeping",
+    title: "Monthly & catch-up bookkeeping",
     description:
-      "Monthly bookkeeping services, transaction categorization, bank and credit card reconciliation, and organized financial reporting.",
+      "Ongoing monthly bookkeeping, historical cleanup, QuickBooks Online support, and Shopify/e-commerce reconciliation.",
     href: "/services/bookkeeping",
   },
   {
     number: "03",
-    title: "Business accounting",
+    title: "Tax planning & accounting",
     description:
-      "Small business accounting support for general ledger maintenance, income and expense tracking, account review, and financial reports.",
-    href: "/services/business-accounting",
+      "Proactive small business tax planning, general ledger close, AP/AR tracking, and management financial reporting.",
+    href: "/services/tax-planning",
   },
   {
     number: "04",
     title: "Payroll record support",
     description:
-      "Payroll bookkeeping support for small businesses, including payroll expense tracking, reconciliation, and organized payroll records.",
+      "Payroll bookkeeping and reconciliation connecting Gusto, ADP, Paychex, and QuickBooks Payroll summaries to your books.",
     href: "/services/payroll-support",
   },
 ];
@@ -48,14 +48,14 @@ const clientTypes = [
   {
     title: "Freelancers & self-employed professionals",
     description:
-      "Freelancer and self-employed tax preparation with practical support for organizing income, expense, and filing records.",
+      "Schedule C and 1099 tax preparation with organized bookkeeping for quarterly estimated taxes and business expenses.",
     image: "/images/clarivo-industry-creative.jpg",
     alt: "Freelancer working at a computer in a creative workspace",
   },
   {
-    title: "Small businesses",
+    title: "LLCs, e-commerce & small businesses",
     description:
-      "Small business bookkeeping, financial reporting, eligible business tax preparation, and payroll record support.",
+      "Monthly QuickBooks Online bookkeeping, catch-up cleanup, e-commerce payout reconciliation, tax planning, and business filings.",
     image: "/images/clarivo-industry-startup.jpg",
     alt: "Small business owners collaborating around a laptop",
   },
@@ -63,37 +63,33 @@ const clientTypes = [
 
 const approach = [
   {
-    title: "Start with your needs",
+    title: "Client-owned accounting records",
     description:
-      "We discuss your individual or business requirements and outline the records and information needed for the selected tax, bookkeeping, or accounting service.",
+      "We work in standard software such as QuickBooks Online so your company retains direct ownership and portability of every transaction and statement.",
   },
   {
-    title: "Agree on scope and pricing",
+    title: "Written scope before work starts",
     description:
-      "Before work begins, we confirm the agreed deliverables, service scope, pricing, and expected timeline for your request.",
+      "Before any engagement begins, we confirm the exact deliverables, accounts covered, timeline, and fee in plain English.",
   },
   {
-    title: "Keep the work organized",
+    title: "Honest, transparent scope boundaries",
     description:
-      "We keep records and next steps organized, communicate about open questions, and provide practical support throughout the agreed work.",
+      "We clearly distinguish monthly bookkeeping, general ledger accounting, tax planning, tax preparation, and payroll bookkeeping—never bundling services you don't need.",
   },
 ];
 
 export const metadata = buildPageMetadata({
-  absoluteTitle: "About Clarivo Accounting LLC | Tax & Bookkeeping Firm",
+  absoluteTitle: "About Clarivo Accounting LLC | US Bookkeeping & Tax Firm",
   description:
-    "Learn about Clarivo Accounting LLC in Sheridan, WY. We support U.S. individuals, freelancers, and small businesses with tax filing, bookkeeping, and accounting.",
+    "About Clarivo Accounting LLC in Sheridan, WY: remote US bookkeeping, QuickBooks Online cleanup, tax planning & IRS e-filing with transparent scope.",
   path: "/about",
   keywords: [
     "about Clarivo Accounting LLC",
-    "tax preparation and bookkeeping firm Sheridan Wyoming",
-    "individual tax preparation services",
-    "freelancer tax preparation",
-    "small business tax preparation",
-    "monthly bookkeeping services",
-    "small business accounting support",
-    "federal and state tax e-filing",
-    "payroll bookkeeping support",
+    "Sheridan Wyoming accounting firm",
+    "remote US bookkeeping firm",
+    "small business tax preparation firm",
+    "QuickBooks Online bookkeeping support",
   ],
 });
 
@@ -126,11 +122,11 @@ export default function AboutPage() {
           <div className="container">
             <p className="about-eyebrow">About Clarivo Accounting LLC</p>
             <h1 className="page-title about-hero__title">
-              Tax and accounting support for individuals and business owners,
-              <span>built around clarity, organization, and care.</span>
+              Remote US bookkeeping, tax preparation, and accounting support,
+              <span>built around clarity and client ownership.</span>
             </h1>
             <p className="about-hero__intro">
-              Clarivo Accounting LLC is based in Sheridan, Wyoming, and supports individuals, freelancers, self-employed professionals, and small businesses across the United States. Our services include individual and eligible business tax preparation, federal and state e-filing support, monthly bookkeeping, financial reporting, business accounting, and payroll-related record support. We take time to understand your needs, explain what information is required, and confirm the service scope and pricing before work begins.
+              Clarivo Accounting LLC is registered in Sheridan, Wyoming (30 N Gould St Ste R, Sheridan, WY 82801) and serves individuals, freelancers, LLCs, e-commerce sellers, and small businesses remotely across the United States. Our work spans monthly QuickBooks Online bookkeeping, historical catch-up cleanup, small business tax planning, federal and state tax preparation, and payroll record reconciliation—always scoped and priced clearly before work begins.
             </p>
 
             <div className="about-service-grid" aria-label="Clarivo Accounting LLC services">
@@ -150,10 +146,10 @@ export default function AboutPage() {
           <div className="container">
             <p className="about-eyebrow">Who we support</p>
             <h2 className="section-title about-section-title">
-              Tax preparation, bookkeeping, and accounting for the way you work
+              Bookkeeping, tax planning, and filing tailored to your entity
             </h2>
             <p className="about-section-intro">
-              Individuals, independent professionals, and small businesses have different tax filing and recordkeeping needs. Clarivo Accounting LLC helps organize the information relevant to your situation, from individual tax returns and self-employment income records to monthly business books and financial reports.
+              Individuals, independent contractors, single-member LLCs, and multi-member S-Corporations face different recordkeeping and IRS filing rules. Clarivo Accounting LLC aligns your day-to-day books with your year-end tax requirements so nothing falls through the cracks.
             </p>
             <div className="about-audience-grid">
               {clientTypes.map((client) => (
@@ -180,10 +176,10 @@ export default function AboutPage() {
           <div className="container">
             <p className="about-eyebrow">How we work</p>
             <h2 className="section-title about-section-title">
-              Clear steps. Organized records. Practical support.
+              Client-owned books. Transparent scope. No surprises.
             </h2>
             <p className="about-section-intro">
-              Whether you are preparing for tax season, looking for monthly bookkeeping services, or seeking help understanding business financial reports, we keep the process clear from the first conversation through the agreed work.
+              Every engagement starts with a discovery conversation to review your existing records, explain required documents, and confirm scope and pricing in writing. We do not use public website forms as document portals, and we confirm specialized compliance boundaries upfront.
             </p>
             <div className="about-approach-grid">
               {approach.map((item, index) => (
@@ -195,10 +191,15 @@ export default function AboutPage() {
               ))}
             </div>
             <div className="about-services-link">
-              <p>Looking for help with tax returns, bookkeeping, or small business accounting?</p>
-              <Link href="/services">
-                Explore Clarivo services <ArrowIcon />
-              </Link>
+              <p>Compare our services, pricing structure, and plain-English guides for US business owners:</p>
+              <div className="flex flex-wrap gap-4">
+                <Link href="/services">
+                  Explore all services <ArrowIcon />
+                </Link>
+                <Link href="/pricing">
+                  View pricing details <ArrowIcon />
+                </Link>
+              </div>
             </div>
           </div>
         </section>

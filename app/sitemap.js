@@ -4,7 +4,11 @@ import { SITE_LAST_MODIFIED } from "@/lib/seo";
 
 const serviceImagePaths = {
   "tax-preparation": "/images/clarivo-tax-calculator.jpg",
+  "tax-planning": "/images/clarivo-tax-advisor.jpg",
   bookkeeping: "/images/clarivo-bookkeeper.jpg",
+  "catch-up-bookkeeping": "/images/clarivo-bookkeeper.jpg",
+  "quickbooks-bookkeeping": "/images/clarivo-industry-creative.jpg",
+  "ecommerce-bookkeeping": "/images/clarivo-industry-ecommerce.jpg",
   "business-accounting": "/images/clarivo-industry-startup.jpg",
   "payroll-support": "/images/clarivo-payroll-specialist.jpg",
 };

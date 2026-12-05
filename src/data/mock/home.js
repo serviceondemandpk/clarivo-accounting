@@ -1,12 +1,12 @@
 import { guidePages } from "@/data/mock/guides";
 
 export const businessTools = [
-  { name: "Tax Preparation", mark: "" },
-  { name: "IRS E-Filing", mark: "" },
   { name: "QuickBooks Online", mark: "" },
-  { name: "Bookkeeping", mark: "" },
-  { name: "1099 Filing", mark: "" },
-  { name: "Financial Reporting", mark: "" },
+  { name: "IRS E-Filing", mark: "" },
+  { name: "Monthly Bookkeeping", mark: "" },
+  { name: "Catch-Up Cleanup", mark: "" },
+  { name: "1099-NEC Tracking", mark: "" },
+  { name: "E-Commerce Bookkeeping", mark: "" },
 ];
 
 export const heroSlides = [
@@ -20,8 +20,8 @@ export const services = [
     number: "01",
     slug: "tax-preparation",
     title: "Tax Preparation & E-Filing",
-    description: "Tax return preparation and electronic filing support for individuals, self-employed professionals, and eligible businesses.",
-    details: ["Individual tax returns", "Business tax returns", "Federal and state e-filing"],
+    description: "Federal and state tax return preparation and IRS e-filing for individuals, LLCs, partnerships, and S-Corporations.",
+    details: ["Individual Form 1040", "LLC & S-Corp returns", "Federal and state e-filing"],
     image: "/images/clarivo-tax-calculator.jpg",
     featured: true,
   },
@@ -29,26 +29,33 @@ export const services = [
     number: "02",
     slug: "bookkeeping",
     title: "Bookkeeping Services",
-    description: "Monthly bookkeeping, transaction categorization, bank reconciliation, and financial reporting.",
-    details: ["Monthly bookkeeping", "Catch-up bookkeeping", "QuickBooks Online"],
+    description: "Monthly small business bookkeeping, statement reconciliations, and clear financial reports inside QuickBooks Online.",
+    details: ["Monthly bookkeeping", "Catch-up cleanup", "QuickBooks Online"],
     image: "/images/clarivo-bookkeeper.jpg",
   },
   {
     number: "03",
     slug: "business-accounting",
     title: "Business Accounting",
-    description: "Organized financial records and accounting support to help small businesses understand their financial performance.",
-    details: ["Financial reporting", "Expense and revenue tracking", "General ledger maintenance"],
+    description: "General ledger oversight, month-end close, AP/AR tracking, and management financial statements for growing teams.",
+    details: ["General ledger close", "AP & AR tracking", "Financial reporting"],
     image: "/images/clarivo-industry-startup.jpg",
   },
   {
     number: "04",
     slug: "payroll-support",
     title: "Payroll & Compliance",
-    description: "Payroll-related bookkeeping, expense tracking, reconciliation, and administrative record support.",
-    details: ["Payroll record organization", "Payroll expense tracking", "Payroll reconciliation"],
+    description: "Payroll bookkeeping and reconciliation connecting Gusto, ADP, Paychex, and QuickBooks Payroll reports to your books.",
+    details: ["Payroll record organization", "Wage & tax reconciliation", "Payroll ledger tie-out"],
     image: "/images/clarivo-payroll-specialist.jpg",
   },
+];
+
+export const specializedServiceLinks = [
+  { slug: "tax-planning", label: "Small Business Tax Planning" },
+  { slug: "catch-up-bookkeeping", label: "Catch-Up Bookkeeping" },
+  { slug: "quickbooks-bookkeeping", label: "QuickBooks Online Support" },
+  { slug: "ecommerce-bookkeeping", label: "E-Commerce & Shopify Bookkeeping" },
 ];
 
 export const industries = [
@@ -73,43 +80,43 @@ export const milestones = [
 ];
 
 export const faqs = [
-  { question: "Do you provide both tax preparation and bookkeeping services?", answer: "Yes. Clarivo Accounting LLC offers tax preparation, e-filing, and bookkeeping services for individuals and businesses." },
-  { question: "Do you serve clients across the United States?", answer: "Yes. We provide remote services to eligible clients throughout the United States." },
-  { question: "Do you work with LLCs and small businesses?", answer: "Yes. Our services are designed to support eligible LLCs, startups, freelancers, and small businesses." },
-  { question: "Do you provide individual tax preparation?", answer: "Yes. We offer individual tax return preparation services based on each client's tax situation and filing requirements." },
-  { question: "Do you provide business tax preparation?", answer: "Yes. We offer business tax preparation services for eligible business structures, subject to the applicable filing requirements." },
-  { question: "Which bookkeeping software do you support?", answer: "We support QuickBooks Online bookkeeping and financial record management." },
-  { question: "Can I hire Clarivo for monthly bookkeeping?", answer: "Yes. We offer ongoing monthly bookkeeping based on transaction volume and service requirements." },
-  { question: "How can I get started?", answer: "Contact us to discuss your requirements. We will review your needs and explain the next steps." },
+  { question: "Do you provide both tax preparation and bookkeeping services?", answer: "Yes. Clarivo Accounting LLC offers tax preparation, tax planning, IRS e-filing, and monthly bookkeeping services for US individuals and small businesses." },
+  { question: "Do you serve clients across the United States?", answer: "Yes. Based in Sheridan, Wyoming, we provide remote accounting, bookkeeping, and tax services for eligible clients across the United States." },
+  { question: "Do you work with LLCs, S-Corps, and small businesses?", answer: "Yes. We support single-member LLCs (Schedule C), multi-member LLCs and partnerships (Form 1065), S-Corporations (Form 1120-S), freelancers, and e-commerce stores." },
+  { question: "Which bookkeeping software do you support?", answer: "We work directly inside QuickBooks Online so you always retain full ownership and portability of your financial data—never locked into proprietary software." },
+  { question: "Can you help with behind-schedule or catch-up bookkeeping?", answer: "Yes. We offer dedicated catch-up bookkeeping and QuickBooks file cleanup projects to reconcile prior months or years before transitioning into monthly support." },
+  { question: "Do you handle Shopify and e-commerce bookkeeping?", answer: "Yes. Our e-commerce bookkeeping reconciles gross sales, merchant fees, refunds, COGS, and sales tax liabilities across Shopify, Amazon, Stripe, and PayPal." },
+  { question: "Can I hire Clarivo for monthly bookkeeping?", answer: "Yes. Monthly bookkeeping quotes are scoped transparently around your transaction volume, account count, and reporting needs before work begins." },
+  { question: "How can I get started?", answer: "Book a free consultation through our contact page to discuss your records. We will review your needs and provide a clear written scope and quote." },
 ];
 
 export const accountingPrinciples = [
-  { title: "Tax and bookkeeping in one place", text: "Access tax preparation and ongoing bookkeeping services through one accounting services provider." },
-  { title: "Organized financial records", text: "Maintain accurate, structured financial records that support better business decisions." },
-  { title: "Clear communication", text: "Understand what documents are needed, what services are included, and what happens next." },
-  { title: "Practical business support", text: "Get bookkeeping and accounting support designed around your business requirements." },
-  { title: "Year-round service", text: "Receive support for your financial recordkeeping and tax-related needs throughout the year." },
+  { title: "Tax and bookkeeping in one place", text: "Access monthly bookkeeping, tax planning, and tax preparation through one coordinated team." },
+  { title: "Client-owned QuickBooks files", text: "Keep full ownership and portability of your accounting records inside QuickBooks Online." },
+  { title: "Clear scope before work begins", text: "Know exactly which accounts, schedules, deliverables, and fees are included upfront." },
+  { title: "Built for US LLCs & online sellers", text: "Support tailored to Schedule C, Form 1065, Form 1120-S, and multi-processor e-commerce payouts." },
+  { title: "Year-round communication", text: "Get proactive support for quarterly estimates, clean closes, and tax readiness all year." },
 ];
 
 export const servicePlans = [
   {
-    name: "Individual tax preparation",
-    description: "For individuals who need help preparing a tax return.",
-    services: ["Individual tax return preparation", "Federal and state filing support"],
-  },
-  {
-    name: "Business tax preparation",
-    description: "For eligible businesses with tax filing requirements.",
-    services: ["Business tax return preparation", "Federal and state filing support"],
+    name: "Individual & LLC tax preparation",
+    description: "For individuals, freelancers, and LLCs needing accurate federal and state tax filing.",
+    services: ["Form 1040, Schedule C, 1065 & 1120-S", "Federal and state IRS e-filing", "Prior-year & amended return support"],
   },
   {
     name: "Monthly bookkeeping",
-    description: "For businesses looking for organized, ongoing financial records.",
-    services: ["Monthly bookkeeping", "Account reconciliations", "Financial reporting"],
+    description: "For small businesses wanting tax-ready books inside QuickBooks Online every month.",
+    services: ["Transaction categorization & reconciliations", "Monthly P&L & Balance Sheet reports", "Dedicated LLC & e-commerce support"],
+  },
+  {
+    name: "Tax planning & accounting",
+    description: "For growing businesses needing general ledger oversight and proactive tax strategy.",
+    services: ["LLC vs. S-Corp & quarterly projections", "General ledger close & AP/AR tracking", "Payroll bookkeeping reconciliation"],
   },
 ];
 
-export const guides = guidePages.map(({ slug, category, title, detail, readTime, image, alt }) => ({
+export const guides = guidePages.slice(0, 6).map(({ slug, category, title, detail, readTime, image, alt }) => ({
   slug,
   category,
   title,
@@ -123,16 +130,16 @@ export const guides = guidePages.map(({ slug, category, title, detail, readTime,
 // Changeable section copy is kept with the local content so a CMS/API can replace it.
 export const homeCopy = {
   hero: {
-    proof: ["Tax preparation", "E-filing", "Bookkeeping"],
-    title: ["Tax & Accounting for Individuals", "and Small Businesses"],
-    description: "Simplify your taxes and finances with Clarivo Accounting LLC. We offer tax preparation, e-filing, and professional bookkeeping for individuals, freelancers, startups, and small businesses across the United States.",
+    proof: ["Online bookkeeping", "Tax preparation", "Tax planning"],
+    title: ["Online Bookkeeping & Tax Services", "for US Small Businesses"],
+    description: "Simplify your books and taxes with Clarivo Accounting LLC. We provide remote monthly bookkeeping, QuickBooks cleanup, tax planning, and IRS e-filing for freelancers, LLCs, and small businesses nationwide.",
     primaryAction: "Get Started",
     secondaryAction: "Book a Consultation",
-    footnote: "From individual tax returns to ongoing business bookkeeping, our goal is to make financial management more organized and straightforward.",
+    footnote: "Client-owned QuickBooks Online records, plain-English communication, and clear scope pricing confirmed before work begins.",
   },
   services: {
     title: ["Our core services", "for individuals and businesses"],
-    description: "Tax preparation and e-filing, bookkeeping, business accounting, and payroll-related support.",
+    description: "Tax preparation, tax planning, monthly & catch-up bookkeeping, e-commerce accounting, and payroll record support.",
     action: "Explore this service",
   },
   industries: { eyebrow: "Who we serve", title: ["Individuals, freelancers,", "and small businesses"] },
@@ -144,29 +151,29 @@ export const homeCopy = {
   clientNotes: {
     eyebrow: "Why choose Clarivo Accounting LLC?",
     title: "Practical support for your tax and financial records.",
-    description: "Our approach focuses on organized documentation, clear communication, and support designed around your requirements.",
+    description: "Our approach focuses on organized documentation, clear communication, and client-owned accounting records.",
   },
   plans: {
     eyebrow: "Pricing",
     title: ["Transparent pricing", "for tax and bookkeeping"],
-    description: "Pricing depends on the type of service, complexity, transaction volume, and documentation involved.",
-    price: "Request a quote",
-    feeNote: "Scope and pricing confirmed before work begins",
+    description: "Pricing depends on the type of service, entity structure, transaction volume, and documentation involved.",
+    price: "Custom scope quote",
+    feeNote: "Scope and fee confirmed in writing before work begins",
     action: "Request a quote",
-    addOnsLabel: "MORE SUPPORT",
-    addOns: ["Catch-up bookkeeping", "Accounting support", "Payroll bookkeeping support"],
+    addOnsLabel: "SPECIALIZED SUPPORT",
+    addOns: ["Small business tax planning", "Catch-up bookkeeping", "QuickBooks Online cleanup", "E-commerce & Shopify bookkeeping"],
   },
   faqs: {
     eyebrow: "FAQ",
     title: ["Frequently asked", "questions"],
-    description: "Find answers about our tax preparation, e-filing, and bookkeeping services.",
+    description: "Find answers about our online bookkeeping, tax planning, tax preparation, and pricing.",
     prompt: "Have a question about your service needs?",
     action: "Contact us",
   },
   guides: {
     eyebrow: "Guides for owners",
     title: ["Plain-English guides", "for business owners"],
-    action: "All services",
+    action: "All guides",
     cardAction: "Explore",
   },
   contact: {
@@ -175,17 +182,17 @@ export const homeCopy = {
     description: "Contact Clarivo Accounting LLC to discuss your tax preparation or bookkeeping requirements.",
   },
   footer: {
-    description: "Clarivo Accounting LLC helps individuals, freelancers, and small businesses with tax preparation, federal and state e-filing, monthly bookkeeping, and practical accounting support across the United States.",
-    note: "Tax preparation | E-filing | Bookkeeping | Accounting support",
+    description: "Clarivo Accounting LLC helps US individuals, freelancers, LLCs, and small businesses with online bookkeeping, QuickBooks cleanup, tax planning, tax preparation, and payroll record support.",
+    note: "Bookkeeping | Tax Planning | Tax Preparation | Accounting Support",
   },
-  trustStrip: { label: "Bookkeeping software we support" },
+  trustStrip: { label: "Platforms & workflows we support" },
   contactActions: { explore: "Browse accounting services", request: "Get started" },
   serviceIndex: {
-    metaTitle: "Tax Preparation & Bookkeeping Services | Clarivo Accounting",
-    metaDescription: "Browse Clarivo Accounting LLC's tax preparation, IRS e-filing, bookkeeping, business accounting, and payroll support services for U.S. businesses.",
+    metaTitle: "Small Business Accounting & Tax Services | Clarivo Accounting",
+    metaDescription: "Explore Clarivo Accounting LLC US services: monthly & catch-up bookkeeping, QuickBooks, Shopify bookkeeping, tax planning, tax prep & payroll support.",
     eyebrow: "Clarivo Accounting LLC services",
-    title: "Tax preparation, e-filing, and bookkeeping.",
-    description: "Explore services for individuals, freelancers, and eligible businesses across the United States.",
+    title: "Small business accounting, bookkeeping, and tax services.",
+    description: "Explore services for individuals, freelancers, LLCs, and e-commerce businesses across the United States.",
     cardLabel: "SERVICE",
     action: "Learn more",
   },

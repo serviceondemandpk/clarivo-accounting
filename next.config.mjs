@@ -6,6 +6,15 @@ const nextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   outputFileTracingRoot: process.cwd(),
+  async redirects() {
+    return [
+      {
+        source: "/contact",
+        destination: "/contact-us",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

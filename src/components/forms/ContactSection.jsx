@@ -243,9 +243,9 @@ export default function ContactSection() {
                 text-[#9a9f9c]
               "
             >
-              Tell us a little about your business. A CPA will reply
-              within one business day with a time to talk and a fixed
-              quote.
+              Tell us a little about your business. Our accounting and tax team will reply within one business day with a time to talk and a clear scope quote.
+
+
             </p>
 
             {/* Contact Details */}

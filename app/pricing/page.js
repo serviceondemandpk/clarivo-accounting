@@ -1,6 +1,8 @@
+import Link from "next/link";
 import FAQs from "@/components/sections/FAQs";
 import ContactHero from "@/components/sections/ContactHero";
 import Plans from "@/components/sections/Plans";
+import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { StaticSiteLayout } from "@/components/layout/SiteLayout";
 import { site } from "@/config/site";
 import { getHomeContent, getServicePages } from "@/lib/api/content";
@@ -12,16 +14,16 @@ import {
 } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  absoluteTitle: "Tax Preparation & Bookkeeping Pricing | Clarivo Accounting",
+  absoluteTitle: "Bookkeeping & Tax Preparation Pricing | Clarivo Accounting",
   description:
-    "Transparent, scope-based pricing for individual & business tax returns, monthly bookkeeping, and catch-up bookkeeping. Request a custom quote today.",
+    "Scope-based pricing for US monthly bookkeeping, QuickBooks cleanup, catch-up books, tax planning, and LLC/S-Corp tax preparation. Request a custom quote.",
   path: "/pricing",
   keywords: [
-    "tax preparation pricing",
-    "bookkeeping pricing for small business",
+    "small business bookkeeping pricing",
     "monthly bookkeeping cost",
     "catch-up bookkeeping pricing",
-    "individual tax return quote",
+    "QuickBooks cleanup cost",
+    "tax preparation pricing",
     "LLC S-Corp tax preparation quote",
     "Clarivo Accounting LLC pricing",
   ],
@@ -29,41 +31,55 @@ export const metadata = buildPageMetadata({
 
 const pricingOptions = [
   {
-    title: "Individual Tax Preparation",
+    title: "Monthly Bookkeeping",
+    scopeDrivers: "Transaction volume, bank/credit card account count, and cash vs. accrual reporting",
     description:
-      "Pricing depends on the tax return type (Form 1040, Schedule C), income sources, state filings, and documentation complexity.",
-    action: "Request an Individual Tax Quote",
+      "Ongoing monthly categorization, bank and credit card reconciliations, equity/owner-draw tracking, and monthly Profit & Loss and Balance Sheet statements inside your own QuickBooks Online file.",
+    action: "Request a Monthly Bookkeeping Quote",
+    serviceHref: "/services/bookkeeping",
+    serviceLabel: "Explore Monthly Bookkeeping",
+  },
+  {
+    title: "Catch-Up & QuickBooks Cleanup",
+    scopeDrivers: "Months behind, number of accounts, and file condition",
+    description:
+      "One-time project scoping to reconcile prior months or years, fix duplicate bank imports, clear Undeposited Funds, and produce tax-ready financial statements.",
+    action: "Request a Catch-Up Quote",
+    serviceHref: "/services/catch-up-bookkeeping",
+    serviceLabel: "Explore Catch-Up Bookkeeping",
+  },
+  {
+    title: "E-Commerce & Shopify Bookkeeping",
+    scopeDrivers: "Sales channels, payment gateways, and order/inventory volume",
+    description:
+      "Specialized reconciliation for Shopify, Amazon, Stripe, and PayPal—separating gross sales, processor fees, refunds, COGS records, and collected sales tax liabilities.",
+    action: "Request an E-Commerce Quote",
+    serviceHref: "/services/ecommerce-bookkeeping",
+    serviceLabel: "Explore E-Commerce Bookkeeping",
+  },
+  {
+    title: "Small Business & Individual Tax Preparation",
+    scopeDrivers: "Entity form (1040, Schedule C, 1065, 1120-S), state count, and schedules",
+    description:
+      "Federal and state tax return preparation and IRS e-filing for individuals, freelancers, single-member LLCs, partnerships, and S-Corporations.",
+    action: "Request a Tax Preparation Quote",
     serviceHref: "/services/tax-preparation",
     serviceLabel: "Explore Tax Preparation",
   },
   {
-    title: "Business Tax Preparation",
+    title: "Small Business Tax Planning",
+    scopeDrivers: "Entity complexity, quarterly review cadence, and multi-state considerations",
     description:
-      "Business tax preparation pricing depends on entity classification (LLC, Partnership, S-Corp), business activity, reporting requirements, and return complexity.",
-    action: "Request a Business Tax Quote",
-    serviceHref: "/services/tax-preparation",
-    serviceLabel: "Explore Business Tax Filing",
+      "Forward-looking quarterly estimated tax projections, LLC vs. S-Corp election modeling (Form 2553), and year-end strategy connected to your current books.",
+    action: "Request a Tax Planning Quote",
+    serviceHref: "/services/tax-planning",
+    serviceLabel: "Explore Tax Planning",
   },
   {
-    title: "Monthly Bookkeeping",
+    title: "Business Accounting & Payroll Support",
+    scopeDrivers: "AP/AR workload, payroll run frequency, and reporting cadence",
     description:
-      "Monthly bookkeeping packages are based on transaction volume, number of bank and credit card accounts, QuickBooks Online workflow, and required reporting.",
-    action: "Request a Monthly Bookkeeping Quote",
-    serviceHref: "/services/bookkeeping",
-    serviceLabel: "Explore Bookkeeping Services",
-  },
-  {
-    title: "Catch-Up Bookkeeping",
-    description:
-      "Catch-up bookkeeping and cleanup pricing depends on the number of months involved, account count, and the condition of existing records.",
-    action: "Request a Catch-Up Bookkeeping Quote",
-    serviceHref: "/services/bookkeeping",
-    serviceLabel: "Explore Catch-Up Bookkeeping",
-  },
-  {
-    title: "Custom Accounting & Payroll Support",
-    description:
-      "Contact us to discuss ongoing business accounting, financial statements, or payroll bookkeeping support tailored to your business requirements.",
+      "General ledger close, accounts payable/receivable tracking, and payroll bookkeeping reconciliations connecting Gusto, ADP, Paychex, or QuickBooks Payroll reports.",
     action: "Contact Us for Pricing",
     serviceHref: "/services/business-accounting",
     serviceLabel: "Explore Business Accounting",
@@ -72,24 +88,24 @@ const pricingOptions = [
 
 const pricingFaqs = [
   {
+    question: "How much does monthly bookkeeping typically cost for a small business?",
+    answer:
+      "Monthly bookkeeping fees depend on your monthly transaction volume, number of connected bank, credit card, and payment processor accounts, and reporting requirements. After reviewing your records on a quick call, we provide a confirmed written scope and monthly quote before work begins.",
+  },
+  {
     question: "How is tax preparation pricing determined?",
     answer:
-      "Quotes depend on the return type, income sources, state filings, business activity, and the complexity of your records.",
+      "Tax preparation quotes reflect your filing form (Form 1040, Schedule C, Form 1065 partnership, or Form 1120-S S-Corp), number of state returns, income sources, and whether your books are already reconciled.",
   },
   {
-    question: "What affects the cost of monthly bookkeeping?",
+    question: "Can you help with overdue or disorganized QuickBooks files?",
     answer:
-      "We consider transaction volume, the number of financial accounts, your bookkeeping workflow, and the reports you need.",
+      "Yes. Catch-up bookkeeping and QuickBooks cleanup are scoped as a transparent one-time project based on how many months need attention and the condition of your accounts.",
   },
   {
-    question: "Can you help with overdue or disorganized books?",
+    question: "Are there hidden fees or long-term proprietary software lock-ins?",
     answer:
-      "Yes. Catch-up and cleanup work is scoped around how many months need attention, the number of accounts, and the condition of the records.",
-  },
-  {
-    question: "Will I know the price before work begins?",
-    answer:
-      "Yes. We review your requirements and confirm the service scope and quote before starting the work.",
+      "No. You review and approve your exact scope and fee in writing before any engagement starts, and your books remain inside QuickBooks Online under your own subscription.",
   },
 ];
 
@@ -102,7 +118,7 @@ export default async function PricingPage() {
   const pricingSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Tax Preparation & Bookkeeping Pricing",
+    name: "Bookkeeping & Tax Preparation Pricing",
     description: metadata.description,
     url: `${site.domain}/pricing`,
     mainEntity: {
@@ -125,15 +141,15 @@ export default async function PricingPage() {
   const faqSchema = buildFaqSchema(pricingFaqs);
   const planCopy = {
     ...homeCopy.plans,
-    title: ["Clear pricing.", "Built around your needs."],
+    title: ["Clear scope pricing.", "Built around your business."],
     description:
-      "Every quote reflects the service and records involved. We confirm the scope and fee before work begins.",
+      "Every quote reflects your entity structure, account count, and monthly transaction volume. We confirm exact scope and fees in writing before work begins.",
   };
   const faqCopy = {
     ...homeCopy.faqs,
-    title: ["Questions about", "pricing"],
+    title: ["Questions about", "pricing & scope"],
     description:
-      "Learn what goes into a quote for tax preparation, bookkeeping, and accounting support.",
+      "Learn what goes into a quote for monthly bookkeeping, catch-up cleanup, tax planning, and tax preparation.",
     prompt: "Need help choosing a service?",
     action: "Talk to our team",
   };
@@ -163,6 +179,55 @@ export default async function PricingPage() {
         headingAs="h1"
         plans={content.servicePlans}
       />
+
+      <section className="section-dark pb-16 pt-4">
+        <div className="container">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-mint">What determines your quote</p>
+            <h2 className="section-title mt-4 font-display text-paper">
+              Scope breakdown by service
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-white/70">
+              Instead of forcing every small business into an inflated software bundle, we scope each service around your actual workload. Read our{" "}
+              <Link className="text-mint underline underline-offset-4" href="/guides/small-business-bookkeeping-costs-guide">
+                US small business bookkeeping cost guide
+              </Link>{" "}
+              or review each service option below.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {pricingOptions.map((option) => (
+              <article
+                className="flex flex-col rounded-card border border-surfaceBorder bg-surface p-6"
+                key={option.title}
+              >
+                <h3 className="font-display text-lg font-medium text-paper">
+                  {option.title}
+                </h3>
+                <p className="mt-2 font-mono text-[.7rem] uppercase tracking-wider text-mint">
+                  {option.scopeDrivers}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-white/75">
+                  {option.description}
+                </p>
+                <div className="mt-auto flex flex-col gap-2.5 pt-6">
+                  <Link className="button button-primary w-fit text-xs" href="/contact-us">
+                    {option.action} <ArrowIcon />
+                  </Link>
+                  <Link
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-mint hover:underline"
+                    href={option.serviceHref}
+                  >
+                    {option.serviceLabel} <ArrowIcon className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <FAQs copy={faqCopy} faqs={pricingFaqs} />
       <div id="contact">
         <ContactHero compact />

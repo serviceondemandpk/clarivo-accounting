@@ -5,18 +5,16 @@ import { site } from "@/config/site";
 import { buildBreadcrumbSchema, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  absoluteTitle: "Book a Free Tax & Bookkeeping Consultation | Clarivo Accounting",
+  absoluteTitle: "Book a Free Accounting & Tax Consultation | Clarivo Accounting",
   description:
-    "Contact Clarivo Accounting LLC in Sheridan, WY to book a free tax preparation, IRS e-filing, monthly bookkeeping, or small business accounting consultation.",
+    "Contact Clarivo Accounting LLC for a free consultation on US monthly bookkeeping, QuickBooks cleanup, small business tax planning & tax prep.",
   path: "/contact-us",
   keywords: [
     "contact Clarivo Accounting LLC",
-    "book tax preparation consultation",
-    "free bookkeeping consultation",
-    "request tax preparation quote",
-    "small business accountant contact",
-    "Sheridan Wyoming tax preparer phone",
-    "remote US tax and bookkeeping quote",
+    "bookkeeping consultation",
+    "small business tax preparation consultation",
+    "request bookkeeping quote",
+    "remote US accounting consultation",
   ],
   image: {
     url: "/images/contact-hero.png",

@@ -1,6 +1,6 @@
 # Clarivo Accounting LLC
 
-> Remote tax preparation, IRS e-filing, small business bookkeeping, business accounting support, and payroll record organization for individuals, freelancers, and small businesses across the United States.
+> Remote online bookkeeping, QuickBooks Online cleanup, small business tax planning, federal and state tax preparation, IRS e-filing, outsourced business accounting, and payroll bookkeeping support for individuals, freelancers, LLCs, and e-commerce sellers across the United States.
 
 ## Company Overview
 - Legal Name: Clarivo Accounting LLC
@@ -10,20 +10,27 @@
 - Email: info@clarivoaccounting.com
 - Service Area: United States (remote nationwide service)
 
-## Core Services
-- [Tax Preparation & E-Filing](https://www.clarivoaccounting.com/services/tax-preparation): Individual Form 1040, self-employed Schedule C, freelancer 1099-NEC/1099-K, LLC, Partnership (1065), S-Corp (1120-S), e-commerce tax returns, and federal/state IRS e-filing.
-- [Bookkeeping Services](https://www.clarivoaccounting.com/services/bookkeeping): Monthly bookkeeping, bank and credit card reconciliation, QuickBooks Online bookkeeping, catch-up bookkeeping, bookkeeping cleanup, and financial statements.
-- [Business Accounting Support](https://www.clarivoaccounting.com/services/business-accounting): General ledger maintenance, income and expense tracking, account reconciliation, and profit & loss, balance sheet, and cash flow reporting.
-- [Payroll & Compliance Support](https://www.clarivoaccounting.com/services/payroll-support): Payroll bookkeeping, payroll expense tracking, payroll reconciliation, and payroll record organization.
+## Core & Specialized Services
+- [Small Business & Individual Tax Preparation](https://www.clarivoaccounting.com/services/tax-preparation): Individual Form 1040, self-employed Schedule C, freelancer 1099-NEC/1099-K, LLC, Partnership (Form 1065), S-Corp (Form 1120-S), e-commerce tax returns, and federal/state IRS e-filing.
+- [Small Business Tax Planning](https://www.clarivoaccounting.com/services/tax-planning): Year-round US tax planning, LLC vs. S-Corp election modeling (Form 2553), quarterly estimated tax projections, Section 199A QBI review, and year-end planning.
+- [Small Business & Monthly Bookkeeping](https://www.clarivoaccounting.com/services/bookkeeping): Monthly bookkeeping for US small businesses and LLCs, statement reconciliations, and monthly Profit & Loss and Balance Sheet reporting.
+- [Catch-Up Bookkeeping & Cleanup](https://www.clarivoaccounting.com/services/catch-up-bookkeeping): Historical backlog reconstruction, bank & credit card reconciliation, duplicate feed cleanup, and tax-ready financial statements.
+- [QuickBooks Online Bookkeeping](https://www.clarivoaccounting.com/services/quickbooks-bookkeeping): Client-owned QuickBooks Online bookkeeping, diagnostic cleanup, Chart of Accounts organization, and monthly reconciliations.
+- [E-Commerce & Shopify Bookkeeping](https://www.clarivoaccounting.com/services/ecommerce-bookkeeping): Gross sales vs. net payout reconciliation for Shopify, Amazon, Stripe, and PayPal, COGS/inventory records, and sales tax tracking.
+- [Outsourced Business Accounting](https://www.clarivoaccounting.com/services/business-accounting): General ledger close, AP/AR tracking, cash vs. accrual alignment, and management financial statements.
+- [Payroll Bookkeeping & Reconciliation](https://www.clarivoaccounting.com/services/payroll-support): Payroll bookkeeping and reconciliation connecting Gusto, ADP, Paychex, and QuickBooks Payroll summaries to your books (note: Clarivo does not act as a payroll processor).
 
 ## Guides & Resources
-- [All Tax & Bookkeeping Guides](https://www.clarivoaccounting.com/guides)
+- [All Small Business Tax & Bookkeeping Guides](https://www.clarivoaccounting.com/guides)
 - [Getting Ready for Your Tax Return Conversation](https://www.clarivoaccounting.com/guides/getting-ready-for-tax-preparation)
 - [What Organized Monthly Books Can Show You](https://www.clarivoaccounting.com/guides/what-monthly-bookkeeping-can-show)
 - [Questions to Ask About Payroll Records](https://www.clarivoaccounting.com/guides/questions-about-payroll-records)
-- [LLC vs. S-Corp Tax Filing: Key Differences for Small Businesses](https://www.clarivoaccounting.com/guides/llc-vs-s-corp-tax-filing-guide)
+- [LLC vs. S-Corp Tax Filing & Planning Guide](https://www.clarivoaccounting.com/guides/llc-vs-s-corp-tax-filing-guide)
 - [Small Business Tax Deductions & Recordkeeping Checklist](https://www.clarivoaccounting.com/guides/small-business-tax-deductions-checklist)
-- [Catch-Up Bookkeeping Checklist: Getting Behind-Schedule Books Current](https://www.clarivoaccounting.com/guides/catch-up-bookkeeping-checklist)
+- [Catch-Up Bookkeeping & QuickBooks Cleanup Checklist](https://www.clarivoaccounting.com/guides/catch-up-bookkeeping-checklist)
+- [How Much Does Small Business Bookkeeping Cost in the US?](https://www.clarivoaccounting.com/guides/small-business-bookkeeping-costs-guide)
+- [Bookkeeping for LLC Owners: Accounts, Draws & QuickBooks Setup](https://www.clarivoaccounting.com/guides/llc-bookkeeping-quickbooks-guide)
+- [Shopify & E-Commerce Bookkeeping: Payouts, Fees, COGS & Sales Tax](https://www.clarivoaccounting.com/guides/shopify-ecommerce-bookkeeping-guide)
 
 ## Key Pages
 - [Home](https://www.clarivoaccounting.com/)

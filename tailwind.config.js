@@ -21,8 +21,8 @@ module.exports = {
         line: "#D9D8D0",
       },
       fontFamily: {
-        display: ["General Sans", "Arial", "sans-serif"],
-        sans: ["General Sans", "Arial", "sans-serif"],
+        display: ["var(--font-general-sans)", "Arial", "sans-serif"],
+        sans: ["var(--font-general-sans)", "Arial", "sans-serif"],
         mono: ["ui-monospace", "SFMono-Regular", "Consolas", "monospace"],
       },
       fontSize: {

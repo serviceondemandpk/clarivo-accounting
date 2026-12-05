@@ -1,4 +1,4 @@
-@import url("https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap");
+/* General Sans self-hosted via next/font/local in app/layout.js */
 
 @tailwind base;
 @tailwind components;
@@ -6,7 +6,7 @@
 
 @layer base {
   :root {
-    --font-display: "General Sans", Arial, sans-serif;
+    --font-display: var(--font-general-sans), Arial, sans-serif;
   }
 
   :where([id]) {
@@ -2197,7 +2197,7 @@ html.scroll-motion-ready [data-scroll-reveal="visible"] {
   font-size: .72rem;
 }
 
-.service-detail-price h2 {
+.service-detail-price__heading, .service-detail-price h2 {
   margin-top: .65rem;
   color: #f2f2ed;
   font-family: var(--font-display, inherit);

@@ -77,7 +77,7 @@ export default function ScrollReveal() {
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        entry.target.dataset.scrollReveal = entry.isIntersecting ? "visible" : "hidden";
+        if (entry.isIntersecting) { entry.target.dataset.scrollReveal = "visible"; observer.unobserve(entry.target); }
       });
     }, { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
 

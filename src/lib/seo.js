@@ -131,12 +131,15 @@ export function buildAccountingServiceSchema({ includeCatalog = false } = {}) {
       availableLanguage: "English",
     },
     serviceType: [
-      "Tax preparation",
-      "Federal and state tax e-filing",
-      "Small business bookkeeping",
-      "Catch-up bookkeeping",
+      "Small business tax preparation",
+      "LLC and S-Corp tax return preparation",
+      "Small business tax planning",
+      "Federal and state IRS e-filing",
+      "Small business and monthly bookkeeping",
+      "Catch-up bookkeeping and cleanup",
       "QuickBooks Online bookkeeping",
-      "Business accounting support",
+      "E-commerce and Shopify bookkeeping",
+      "Outsourced business accounting support",
       "Payroll bookkeeping support",
     ],
     ...(site.sameAs.length > 0 ? { sameAs: site.sameAs } : {}),
@@ -151,7 +154,7 @@ export function buildAccountingServiceSchema({ includeCatalog = false } = {}) {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Tax Preparation & E-Filing",
+            name: "Small Business & Individual Tax Preparation",
             url: `${site.domain}/services/tax-preparation`,
           },
         },
@@ -159,7 +162,15 @@ export function buildAccountingServiceSchema({ includeCatalog = false } = {}) {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Small Business Bookkeeping Services",
+            name: "Small Business Tax Planning",
+            url: `${site.domain}/services/tax-planning`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Small Business & Monthly Bookkeeping Services",
             url: `${site.domain}/services/bookkeeping`,
           },
         },
@@ -167,7 +178,31 @@ export function buildAccountingServiceSchema({ includeCatalog = false } = {}) {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Business Accounting Support",
+            name: "Catch-Up Bookkeeping & Historical Cleanup",
+            url: `${site.domain}/services/catch-up-bookkeeping`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "QuickBooks Online Bookkeeping",
+            url: `${site.domain}/services/quickbooks-bookkeeping`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "E-Commerce & Shopify Bookkeeping",
+            url: `${site.domain}/services/ecommerce-bookkeeping`,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Outsourced Business Accounting Support",
             url: `${site.domain}/services/business-accounting`,
           },
         },
@@ -175,7 +210,7 @@ export function buildAccountingServiceSchema({ includeCatalog = false } = {}) {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Payroll & Compliance Support",
+            name: "Payroll Bookkeeping & Reconciliation Support",
             url: `${site.domain}/services/payroll-support`,
           },
         },

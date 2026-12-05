@@ -2,39 +2,49 @@ import SiteLayout from "@/components/layout/SiteLayout";
 import ContactHero from "@/components/sections/ContactHero";
 import Guides from "@/components/sections/Guides";
 import { site } from "@/config/site";
-import { getHomeContent } from "@/lib/api/content";
+import { getGuidePages, getHomeContent } from "@/lib/api/content";
 import { buildBreadcrumbSchema, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
 
 export async function generateMetadata() {
-  const title = `Tax & Bookkeeping Guides | ${site.name}`;
+  const title = `Small Business Tax & Bookkeeping Guides | ${site.name}`;
   const description =
-    "Plain-English guides on tax preparation checklists, LLC vs. S-Corp filings, small business tax deductions, monthly bookkeeping, and payroll records.";
+    "US guides on small business bookkeeping costs, LLC bookkeeping, QuickBooks cleanup, Shopify bookkeeping, S-Corp tax planning & tax checklists.";
 
   return buildPageMetadata({
     absoluteTitle: title,
     description,
     path: "/guides",
     keywords: [
-      "tax preparation guides",
       "small business bookkeeping guides",
+      "small business bookkeeping cost guide",
       "LLC vs S-Corp tax guide",
-      "small business tax deductions checklist",
-      "catch-up bookkeeping checklist",
-      "payroll records checklist",
+      "QuickBooks cleanup checklist",
+      "Shopify ecommerce bookkeeping guide",
+      "tax preparation guides",
       "Clarivo Accounting LLC guides",
     ],
   });
 }
 
 export default async function GuidesPage() {
-  const { homeCopy, guides } = await getHomeContent();
+  const [{ homeCopy }, guidePages] = await Promise.all([getHomeContent(), getGuidePages()]);
+  const guides = guidePages.map(({ slug, category, title, detail, readTime, image, alt }) => ({
+    slug,
+    category,
+    title,
+    detail,
+    readTime,
+    image,
+    alt,
+    href: `/guides/${slug}`,
+  }));
 
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: `${homeCopy.guides.title.join(" ")} | ${site.name}`,
     description:
-      "Plain-English tax preparation, bookkeeping, business accounting, and payroll record guides from Clarivo Accounting LLC.",
+      "Plain-English tax preparation, tax planning, bookkeeping, QuickBooks, and e-commerce accounting guides from Clarivo Accounting LLC.",
     url: `${site.domain}/guides`,
     mainEntity: {
       "@type": "ItemList",
@@ -61,7 +71,13 @@ export default async function GuidesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
-      <Guides copy={homeCopy.guides} guides={guides} headingAs="h1" />
+      <Guides
+        actionHref="/services"
+        actionLabel="Explore all services"
+        copy={homeCopy.guides}
+        guides={guides}
+        headingAs="h1"
+      />
       <ContactHero />
     </SiteLayout>
   );

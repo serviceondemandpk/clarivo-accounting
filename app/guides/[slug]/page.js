@@ -136,8 +136,36 @@ export default async function GuideDetailPage({ params }) {
                       ))}
                     </ul>
                   )}
+                  {section.links?.length > 0 && (
+                    <div className="mt-4 flex flex-wrap gap-3">
+                      {section.links.map((link) => (
+                        <Link className="guide-detail-back" href={link.href} key={link.href}>
+                          {link.label} <ArrowIcon />
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </section>
               ))}
+
+              {guide.resources?.length > 0 && (
+                <section className="guide-detail-section">
+                  <h2>Official IRS &amp; SBA references</h2>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    {guide.resources.map((resource) => (
+                      <a
+                        className="guide-detail-back"
+                        href={resource.url}
+                        key={resource.url}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        {resource.title} <ArrowIcon />
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               {relatedGuides.length > 0 && (
                 <section className="guide-detail-section">
