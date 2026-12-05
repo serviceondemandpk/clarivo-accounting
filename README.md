@@ -5,7 +5,7 @@ Next.js App Router website with Tailwind CSS. The homepage follows the supplied 
 ## Local setup
 
 1. Install dependencies with `npm install`.
-2. Copy `.env.example` to `.env.local` and add the Supabase URL and anon key.
+2. Copy `.env.example` to `.env.local` and configure the Supabase URL and anon key, plus `RESEND_API_KEY`, `CONTACT_EMAIL`, and a Resend-verified `CONTACT_FROM_EMAIL` for contact-form email delivery.
 3. Run the SQL in `supabase/schema.sql` in the Supabase SQL editor.
 4. Start the site with `npm run dev`.
 

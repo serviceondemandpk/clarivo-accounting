@@ -1,20 +1,33 @@
 import { Resend } from "resend";
 
 export async function POST(request) {
+  let body;
   try {
-    const body = await request.json();
+    body = await request.json();
+  } catch {
+    return Response.json(
+      { success: false, message: "Please check your contact details and try again." },
+      { status: 400 }
+    );
+  }
 
-    const {
-      name,
-      email,
-      company,
-      message,
-    } = body;
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return Response.json(
+      { success: false, message: "Please check your contact details and try again." },
+      { status: 400 }
+    );
+  }
 
-    // -----------------------------
-    // Validation
-    // -----------------------------
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  const email = typeof body.email === "string" ? body.email.trim() : "";
+  const company = typeof body.company === "string" ? body.company.trim() : "";
+  const message = typeof body.message === "string" ? body.message.trim() : "";
 
+  // -----------------------------
+  // Validation
+  // -----------------------------
+
+  try {
     if (!name || !email || !message) {
       return Response.json(
         {
@@ -42,8 +55,20 @@ export async function POST(request) {
       );
     }
 
-    const apiKey = "re_R2XzH1WK_JWjz4MRRs6vbZ8uV2eYJxQFX";
-    const contactEmail = "meharharoon150@gmail.com";
+    const apiKey = process.env.RESEND_API_KEY;
+    const contactEmail = process.env.CONTACT_EMAIL;
+    const fromEmail = process.env.CONTACT_FROM_EMAIL;
+
+    if (!apiKey || !contactEmail || !fromEmail) {
+      console.error("Contact API configuration is incomplete.");
+      return Response.json(
+        {
+          success: false,
+          message: "The contact form is temporarily unavailable. Please try again later.",
+        },
+        { status: 503 }
+      );
+    }
 
     const resend = new Resend(apiKey);
 
@@ -62,7 +87,7 @@ export async function POST(request) {
        *
        * hello@yourdomain.com
        */
-      from: "Website Contact <onboarding@resend.dev>",
+      from: fromEmail,
 
       to: [contactEmail],
 

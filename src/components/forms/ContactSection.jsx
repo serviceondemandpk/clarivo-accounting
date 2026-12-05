@@ -114,11 +114,16 @@ export default function ContactSection() {
         body: JSON.stringify(formData),
       });
 
+      const contentType = response.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        throw new Error("Unable to send your message. Please try again later.");
+      }
+
       const result = await response.json();
 
       if (!response.ok) {
         throw new Error(
-          result.message || "Unable to send your message."
+          result?.message || "Unable to send your message."
         );
       }
 
