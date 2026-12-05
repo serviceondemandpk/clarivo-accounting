@@ -42,22 +42,8 @@ export async function POST(request) {
       );
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
+    const apiKey = "re_R2XzH1WK_JWjz4MRRs6vbZ8uV2eYJxQFX";
     const contactEmail = "meharharoon150@gmail.com";
-
-    if (!apiKey) {
-      console.error("Contact API configuration error: RESEND_API_KEY is required.");
-
-      return Response.json(
-        {
-          success: false,
-          message: "The contact form is temporarily unavailable.",
-        },
-        {
-          status: 500,
-        }
-      );
-    }
 
     const resend = new Resend(apiKey);
 
