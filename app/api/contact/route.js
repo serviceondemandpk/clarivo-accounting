@@ -42,7 +42,7 @@ export async function POST(request) {
       );
     }
 
-    const apiKey = "re_R2XzH1WK_JWjz4MRRs6vbZ8uV2eYJxQFX";
+    const apiKey = process.env.RESEND_API_KEY;
     const contactEmail = "meharharoon150@gmail.com";
 
     if (!apiKey) {
