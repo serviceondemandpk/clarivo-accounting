@@ -9,6 +9,12 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: "clarivoaccounting.com" }],
+        destination: "https://www.clarivoaccounting.com/:path*",
+        permanent: true,
+      },
+      {
         source: "/contact",
         destination: "/contact-us",
         permanent: true,
