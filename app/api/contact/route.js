@@ -1,33 +1,22 @@
 import { Resend } from "resend";
 
+const resend = new Resend(process.env.RESEND_API_KEY);
+
 export async function POST(request) {
-  let body;
   try {
-    body = await request.json();
-  } catch {
-    return Response.json(
-      { success: false, message: "Please check your contact details and try again." },
-      { status: 400 }
-    );
-  }
+    const body = await request.json();
 
-  if (!body || typeof body !== "object" || Array.isArray(body)) {
-    return Response.json(
-      { success: false, message: "Please check your contact details and try again." },
-      { status: 400 }
-    );
-  }
+    const {
+      name,
+      email,
+      company,
+      message,
+    } = body;
 
-  const name = typeof body.name === "string" ? body.name.trim() : "";
-  const email = typeof body.email === "string" ? body.email.trim() : "";
-  const company = typeof body.company === "string" ? body.company.trim() : "";
-  const message = typeof body.message === "string" ? body.message.trim() : "";
+    // -----------------------------
+    // Validation
+    // -----------------------------
 
-  // -----------------------------
-  // Validation
-  // -----------------------------
-
-  try {
     if (!name || !email || !message) {
       return Response.json(
         {
@@ -55,23 +44,6 @@ export async function POST(request) {
       );
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
-    const contactEmail = process.env.CONTACT_EMAIL;
-    const fromEmail = process.env.CONTACT_FROM_EMAIL;
-
-    if (!apiKey || !contactEmail || !fromEmail) {
-      console.error("Contact API configuration is incomplete.");
-      return Response.json(
-        {
-          success: false,
-          message: "The contact form is temporarily unavailable. Please try again later.",
-        },
-        { status: 503 }
-      );
-    }
-
-    const resend = new Resend(apiKey);
-
     // -----------------------------
     // Send Email
     // -----------------------------
@@ -87,9 +59,9 @@ export async function POST(request) {
        *
        * hello@yourdomain.com
        */
-      from: fromEmail,
+      from: "Website Contact <onboarding@resend.dev>",
 
-      to: [contactEmail],
+      to: [process.env.CONTACT_EMAIL],
 
       // When you click Reply in your email client,
       // it will reply directly to the person who
